@@ -1,13 +1,9 @@
 Welcome to the Rainbow Clock wiki!
 
-# Test Header 1
+### Hardware Breakdown
 
 words
 
-## Test Header 2
+### How to set the time
 
 more words
-
-### Test Header 3
-
-the most words
