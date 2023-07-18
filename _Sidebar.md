@@ -1,4 +1,4 @@
-[Home](https://github.com/michellesh/rainbow-clock/wiki)
+### [Home](https://github.com/michellesh/rainbow-clock/wiki)
 
 [Hardware breakdown](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown)
 
