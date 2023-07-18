@@ -1,13 +1,10 @@
-[Home](https://github.com/michellesh/rainbow-clock/wiki)
-
-[Hardware breakdown](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown)
-
-- [Wiring diagram](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown#wiring-diagram)
-
-[How to set the time](https://github.com/michellesh/rainbow-clock/wiki/How-to-set-the-time)
+- [**Home**](https://github.com/michellesh/rainbow-clock/wiki)  
+- [Hardware breakdown](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown)  
+  - [Wiring diagram](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown#wiring-diagram)  
+- [How to set the time](https://github.com/michellesh/rainbow-clock/wiki/How-to-set-the-time)
 
 
-[**Code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Code-breakdown)
+### [**Code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Code-breakdown)
 
 - [Basic code structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure)
 - [How the LED code works (FastLED and LEDMatrix)](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED-and-LEDMatrix))
@@ -16,7 +13,7 @@
 - [How the EEPROM code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-EEPROM-code-works)
 
 
-[**How to**](https://github.com/michellesh/rainbow-clock/wiki/How-to)
+### [**How to**](https://github.com/michellesh/rainbow-clock/wiki/How-to)
 
 1. [How to setup Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/How-to-setup-Arduino-IDE)
 2. [How to download the clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-download-the-clock-code)
