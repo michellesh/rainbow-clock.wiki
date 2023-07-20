@@ -13,7 +13,7 @@
 - [How the EEPROM code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-EEPROM-code-works)
 
 
-### [**Write your own code for the clock LEDs**](https://github.com/michellesh/rainbow-clock/wiki/Write-your-own-code-for-the-clock-LEDs)
+### [**Write your own LED code**](https://github.com/michellesh/rainbow-clock/wiki/Write-your-own-LED-code)
 
 1. [How to setup Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/How-to-setup-Arduino-IDE)
 2. [How to download the clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-download-the-clock-code)
