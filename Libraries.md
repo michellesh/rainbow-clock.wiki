@@ -6,7 +6,7 @@
 ```
 
 - [EEPROM](https://docs.arduino.cc/learn/built-in-libraries/eeprom): For reading and writing to the EEPROM, a memory whose values are kept when the board is powered off.
-- [ESP32Time](https://github.com/fbiego/ESP32Time): For setting and retrieving internal RTC time on ESP32 boards.
-- [FastLED](https://github.com/FastLED/FastLED): For controlling LEDs
+- [ESP32Time](https://github.com/fbiego/ESP32Time): For setting and retrieving internal RTC (Real Time Clock) time on ESP32 boards.
+- [FastLED](https://github.com/FastLED/FastLED): For controlling addressable LEDs.
 
 
