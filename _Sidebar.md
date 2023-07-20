@@ -1,8 +1,8 @@
 - [**Home**](https://github.com/michellesh/rainbow-clock/wiki)  
 - [Hardware breakdown](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown)  
   - [Wiring diagram](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown#wiring-diagram)  
-- [LED grid layout](https://github.com/michellesh/rainbow-clock/wiki/LED-grid-layout)
 - [How to set the time](https://github.com/michellesh/rainbow-clock/wiki/How-to-set-the-time)
+- [LED grid layout](https://github.com/michellesh/rainbow-clock/wiki/LED-grid-layout)
 
 
 ### [**Clock code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Clock-code-breakdown)
