@@ -1,0 +1,2 @@
+- Arduino IDE -> File -> Examples
+- ESP32 setup/troubleshooting links
