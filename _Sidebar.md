@@ -20,6 +20,7 @@
 3. [How to install the libraries](https://github.com/michellesh/rainbow-clock/wiki/How-to-install-the-libraries)
 4. [How to upload code to the clock](https://github.com/michellesh/rainbow-clock/wiki/How-to-upload-code-to-the-clock)
 5. [How to code a simple LED grid pattern](https://github.com/michellesh/rainbow-clock/wiki/How-to-code-a-simple-LED-grid-pattern)
+6. How to re-upload the original clock code
 
 [Other resources](https://github.com/michellesh/rainbow-clock/wiki/Other-resources)
 
