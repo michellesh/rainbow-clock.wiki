@@ -4,4 +4,8 @@
 
 ### Code wont upload
 
+- Try a different USB cable
+- Cycle power: Unplug and replug USB cable
+- Click the reset button on ESP32
+
 ### Pixels are flipped upside down or backwards
