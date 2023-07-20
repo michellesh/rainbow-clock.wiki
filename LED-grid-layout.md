@@ -1,8 +1,10 @@
 Since this grid was originally a [16x16 pixel matrix](https://amzn.to/3DmqTY9) that was cut into three 5x16 pixel sub-grids, the sub-grids have different starting points and different arrangements of LEDs. The back of your grid should have a label indicating its LED arrangement, and if you need to call `flipVertical`.
 
-<p align="center">
-  <img alt="grid_divided" src="https://github.com/michellesh/rainbow-clock/assets/1425027/58f4c12a-3dbd-42c8-9b93-1beb5c2fb9c7" width="600" />
-</p>
+
+Grid             |  Diagram
+:-------------------------:|:-------------------------:
+<img src="https://github.com/michellesh/rainbow-clock/assets/1425027/58f4c12a-3dbd-42c8-9b93-1beb5c2fb9c7" width="480"/>  |  <img src="https://github.com/michellesh/rainbow-clock/assets/1425027/457f4cc0-de3a-4b70-a68d-cc1d59cd3aab" width="480"/>
+
 
 ### When to call `flipVertical`
 
