@@ -11,12 +11,18 @@ This page will walk through all the parts of the code that have to do with LEDs.
 
 ## LED code in [rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/rainbow-clock.ino)
 
+Include libraries and other files in this repository.
+
 ```cpp
 #include <FastLED.h>   // Arduino libraries manager
 
 #include "Digit.h" // Pixel arrangements for the numbers 0-9
 #include "LEDGrid.h"
+```
 
+Define a bunch of variables.
+
+```cpp
 // LED variables
 #define LED_PIN 13                // pin D13 on the ESP32
 #define BRIGHTNESS 200            // 0-255
@@ -24,16 +30,26 @@ This page will walk through all the parts of the code that have to do with LEDs.
 #define HEIGHT 5                  // number of pixels high
 #define NUM_LEDS (WIDTH * HEIGHT) // total number of pixels
 
-#define START_PIXEL LEDGrid::TOP_LEFT
+#define START_PIXEL LEDGrid::TOP_LEFT // or LEDGrid::BOTTOM_LEFT
+```
 
+Define the main LEDGrid.
+
+```cpp
 LEDGrid leds(WIDTH, HEIGHT, START_PIXEL);
+```
 
+Tell the FastLED library which pin to read from, to use the `leds` array, and how many LEDs there are.
+
+```cpp
 void setup() {
-  // Tell the FastLED library which pin to read from, to use the `leds` array,
-  // and how many LEDs there are
   FastLED.addLeds<WS2812B, LED_PIN, GRB>(leds[0], NUM_LEDS);
 }
+```
 
+In the main loop function, which runs over and over again forever, set all LEDs to black, set the right LEDs to ON to display the clock, then tell FastLED to show those pixels. 
+
+```cpp
 void loop() {
   // Set all LEDs to black
   FastLED.clear();
@@ -73,6 +89,8 @@ void setClockLEDs() {
 
 ### `setDigitLEDs`
 
+Each digit takes up a 3x5 grid of pixels. These 3x5 grids are defined in [Digit.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Digit.h). This function goes through each pixel in a digit and assigns it to the main `leds` grid.
+
 ```cpp
 void setDigitLEDs(int digit, int startColumn) {
   // Get a 3x5 mapping of which pixels to display for this digit                            
@@ -105,18 +123,23 @@ CHSV getColor(int column) {
 
 ### `setColonLEDs`
 
-If the colon is flashed on, set those two LEDs to white.
+If the colon is flashed on, set those 2 LEDs to white. In the main file, we defined the `COLON_COLUMN` to be column 8. This function sets the pixels in that column on rows `1` and `3`.
 
 ```cpp
 void setColonLEDs() {
+  // If the colon is flashed on, set the 2 LEDs to white in the middle column,
+  // rows 1 and 3
   if (!c.hideColon) {
-    leds(COLON_COLUMN, 1) = CHSV(0, 0, BRIGHTNESS); // White
-    leds(COLON_COLUMN, 3) = CHSV(0, 0, BRIGHTNESS); // White
+    CHSV white = CHSV(0, 0, BRIGHTNESS);
+    leds(COLON_COLUMN, 1) = white;
+    leds(COLON_COLUMN, 3) = white;
   }
 }
 ```
 
 ## [LEDGrid.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/LEDGrid.h) class
+
+This class is mostly fluff. It lets us reference the LEDs conveniently with syntax like `leds(x, y) = color`. The main part of the code is the function `xyCoordsToIndex` which converts `x, y` coordinates to an index on the one-dimensional array that snakes back and forth on the grid, which is how FastLED stores LED data.
 
 ```cpp
 class LEDGrid {
@@ -142,10 +165,10 @@ public:
   }
 
   struct CRGB &operator()(int x, int y) {
-    return _leds[getIndex(x, y)];
+    return _leds[xyCoordsToIndex(x, y)];
   }
 
-  int getIndex(int x, int y) {
+  int xyCoordsToIndex(int x, int y) {
     // convert a x, y coordinates (row and column) to an index on the
     // one-dimensional array that snakes back and forth on the grid
     switch (_startPixel) {
