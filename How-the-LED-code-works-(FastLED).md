@@ -47,7 +47,7 @@ void setup() {
 }
 ```
 
-In the main loop function, which runs over and over again forever, set all LEDs to black, set the right LEDs to ON to display the clock, then tell FastLED to show those pixels. 
+In the main loop function, which runs over and over again forever, set all LEDs to black to start with a clean slate, then call to `setClockLEDs` to figure out which pixels to turn on to display the clock, then tell FastLED to show those pixels. 
 
 ```cpp
 void loop() {
@@ -66,7 +66,7 @@ void loop() {
 
 ### `setClockLEDs`
 
-This function goes through each of the four digits on the clock, checks if the digit is hidden (a digit is hidden sometimes when it is flashing in edit mode), and if it's not hidden, calls the next function `setDigitLEDs` which shows the right LEDs to display the digit.
+At this point, we have the four digits of the clock determined as `c.hourDigit`, `c.hourDigit2`, `c.minuteDigit`, and `c.minuteDigit2`. This function goes through each of the four digits, checks if the digit is hidden (a digit is hidden sometimes when it is flashing in edit mode), and if it's not hidden, calls the next function `setDigitLEDs` which figures out which pixels to turn on to display the digit.
 
 ```cpp
 void setClockLEDs() {                                                                       
