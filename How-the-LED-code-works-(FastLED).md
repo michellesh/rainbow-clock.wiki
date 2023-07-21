@@ -4,6 +4,7 @@ This page will walk through all the parts of the code that have to do with LEDs.
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino)
   - [`setClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setclockleds): Check if each of the 4 clock digits is flashed on, if so call `setDigitLEDs`.
   - [`setDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setdigitleds): Set the 3x5 pixels of one digit to on.
+  - [Digit.h](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#digith)
   - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#getcolor): Map the current column to a color of the rainbow.
   - [`setColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setcolonleds): If the colon is flashed on, set those 2 LEDs to white.
 - [LEDGrid.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledgridh-class)
@@ -112,9 +113,29 @@ void setDigitLEDs(int digit, int startColumn) {
 
 ### Digit.h
 
-The `Digit` struct contains a two-dimensional array `pixels`. Then there a global array `digits` containing all the `Digit` objects 0-9.
+The `Digit` struct contains a two-dimensional array of `bools` called `pixels`. The function `showPixel` returns whether a pixel in the 3x5 digit grid should be turned on.
 
 ```cpp
+struct Digit {
+  bool pixels[DIGIT_HEIGHT][DIGIT_WIDTH];
+  bool showPixel(int x, int y) {
+    return pixels[DIGIT_HEIGHT - y - 1][x];
+  }
+};
+```
+
+The global array `digits` containing all the `Digit` objects 0-9.
+
+```cpp
+Digit digits[] = {zero, one, two, three, four, five, six, seven, eight, nine};
+```
+
+```cpp
+Digit six = { { {1,1,0},
+                {1,0,0},
+                {1,1,1},
+                {1,0,1},
+                {1,1,1} } };
 
 ```
 
