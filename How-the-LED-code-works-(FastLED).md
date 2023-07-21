@@ -2,10 +2,10 @@ This page will walk through all the parts of the code that have to do with LEDs.
 
 - [LED code in rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#led-code-in-rainbow-clockino)
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino)
-  - [`setClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setclockleds)
-  - [`setDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setdigitleds)
-  - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#getcolor)
-  - [`setColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setcolonleds)
+  - [`setClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setclockleds): Check if each of the 4 clock digits is flashed on, if so call `setDigitLEDs`.
+  - [`setDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setdigitleds): Set the 3x5 pixels of one digit to on.
+  - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#getcolor): Map the current column to a color of the rainbow.
+  - [`setColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setcolonleds): If the colon is flashed on, set those 2 LEDs to white.
 - [LEDGrid.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledgridh-class)
 
 
@@ -105,9 +105,10 @@ CHSV getColor(int column) {
 
 ### `setColonLEDs`
 
+If the colon is flashed on, set those two LEDs to white.
+
 ```cpp
 void setColonLEDs() {
-  // If the colon is flashed on, show the colon LEDs                                        
   if (!c.hideColon) {
     leds(COLON_COLUMN, 1) = CHSV(0, 0, BRIGHTNESS); // White
     leds(COLON_COLUMN, 3) = CHSV(0, 0, BRIGHTNESS); // White
