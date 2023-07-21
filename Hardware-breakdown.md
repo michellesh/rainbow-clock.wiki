@@ -1,3 +1,7 @@
+
+![clock_hardware](https://github.com/michellesh/rainbow-clock/assets/1425027/4589b99a-0e88-4006-93a7-27e0140a6e66)
+
+
 ### Materials
 
 - [ESP32](https://amzn.to/44QzE8E)
