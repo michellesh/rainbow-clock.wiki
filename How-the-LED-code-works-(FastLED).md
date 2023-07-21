@@ -107,7 +107,15 @@ void setDigitLEDs(int digit, int startColumn) {
       }                                                                                     
     }
   }
-}                                                                                           
+}
+```
+
+### Digit.h
+
+The `Digit` struct contains a two-dimensional array `pixels`. Then there a global array `digits` containing all the `Digit` objects 0-9.
+
+```cpp
+
 ```
 
 ### `getColor`
