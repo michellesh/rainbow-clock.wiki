@@ -24,7 +24,7 @@ LEDGrid leds(WIDTH, HEIGHT, START_PIXEL);
   <img alt="subgrid_type2_diagram" src="https://github.com/michellesh/rainbow-clock/assets/1425027/c97d3e24-1ffa-4496-bbd0-6e2fdabf85fc" width="800" />
 </p>
 
-Some grids have the wires soldered somewhere on the back. These have the `BOTTOM_LEFT` start pixel. 
+Some grids have the wires soldered directly to the flat part on the back. These have the `BOTTOM_LEFT` start pixel. 
 
 <p align="center">
   <img alt="subgrid_type1_diagram_back" src="https://github.com/michellesh/rainbow-clock/assets/1425027/330b12a8-387f-4ea1-8b12-376c180a2179" width="800" />
