@@ -4,7 +4,7 @@ This page will walk through all the parts of the code that have to do with LEDs.
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino)
   - [`setClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setclockleds)
   - [`setDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setdigitleds)
-  - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#getColor)
+  - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#getcolor)
   - [`setColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setcolonleds)
 - [LEDGrid.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledgridh-class)
 
