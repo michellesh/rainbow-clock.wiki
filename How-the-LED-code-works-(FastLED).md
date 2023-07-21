@@ -1,7 +1,7 @@
 This page will walk through all the parts of the code that have to do with LEDs. The rest of the code related to the clock, button, or EEPROM functionality will be skipped.
 
 - [LED code in rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#led-code-in-rainbow-clockino)
-- leds.ino
+- [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino)
 - LEDGrid.h class
 
 
