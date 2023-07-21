@@ -1,8 +1,7 @@
-Step-by-step guide to writing your own code to control the clock LEDs
+Some steps to write your own code to control the clock LEDs
 
-1. [How to setup Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/How-to-setup-Arduino-IDE)
-2. [How to download the clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-download-the-clock-code)
-3. [Install the libraries](https://github.com/michellesh/rainbow-clock/wiki/Libraries)
-4. [How to upload code to the clock](https://github.com/michellesh/rainbow-clock/wiki/How-to-upload-code-to-the-clock)
-5. [How to code a simple LED grid pattern](https://github.com/michellesh/rainbow-clock/wiki/How-to-code-a-simple-LED-grid-pattern)
-6. How to re-upload the original clock code
+1. [Setup the Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/Setup-the-Arduino-IDE)
+2. [Install the libraries](https://github.com/michellesh/rainbow-clock/wiki/Libraries)
+3. [Code a simple LED grid pattern](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern)
+4. [Upload code to the LED grid](https://github.com/michellesh/rainbow-clock/wiki/Upload-code-to-the-LED-grid)
+5. [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-re%E2%80%90upload-the-original-clock-code)
