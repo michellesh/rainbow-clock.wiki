@@ -17,10 +17,10 @@
 
 ### [**Write your own LED code**](https://github.com/michellesh/rainbow-clock/wiki/Write-your-own-LED-code)
 
-1. [How to setup Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/How-to-setup-Arduino-IDE)
+1. [Setup the Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/Setup-the-Arduino-IDE)
 2. [Install the libraries](https://github.com/michellesh/rainbow-clock/wiki/Libraries)
-3. [How to upload code to the clock](https://github.com/michellesh/rainbow-clock/wiki/How-to-upload-code-to-the-clock)
-4. [How to code a simple LED grid pattern](https://github.com/michellesh/rainbow-clock/wiki/How-to-code-a-simple-LED-grid-pattern)
+3. [Code a simple LED grid pattern](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern)
+4. [Upload code to the LED grid](https://github.com/michellesh/rainbow-clock/wiki/Upload-code-to-the-LED-grid)
 5. [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-re%E2%80%90upload-the-original-clock-code)
 
 [Other resources](https://github.com/michellesh/rainbow-clock/wiki/Other-resources)
