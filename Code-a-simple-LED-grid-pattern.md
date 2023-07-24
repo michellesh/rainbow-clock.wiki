@@ -1,0 +1,145 @@
+- [Prerequisites](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#Prerequisites)
+
+## Prerequisites
+
+- Arduino IDE installed
+- FastLED library installed
+- ESP32 board installed
+- `LEDGrid.h`
+
+## Starting code structure
+
+Paste this code into your Arduino IDE. The rest of the examples on this page will assume that all of this surrounding code is present. The only part of the code that will change in the examples is what's contained in the `loop` function.
+
+```cpp
+#include <FastLED.h>   // Arduino libraries manager
+#include "LEDGrid.h"
+
+#define LED_PIN 13                // pin D13 on the ESP32
+#define WIDTH 16                  // number of pixels across
+#define HEIGHT 5                  // number of pixels high
+#define NUM_LEDS (WIDTH * HEIGHT) // total number of pixels
+
+// Since this grid was originally a 16x16 grid that was cut into three 5x16
+// sub-grids, each sub-grid has two possible LED arrangements. The first pixel
+// will either be on the TOP_LEFT or BOTTOM_LEFT (looking at the front of the
+// pixels). For diagrams and photos of the different arrangements go here:
+// https://github.com/michellesh/rainbow-clock/wiki/LED-grid-layout
+// Or you could just try both and see which one works! :)
+#define START_PIXEL LEDGrid::TOP_LEFT
+
+LEDGrid leds(WIDTH, HEIGHT, START_PIXEL);
+
+void setup() {
+  // Tell the FastLED library which pin to read from, to use the `leds` array,
+  // and how many LEDs there are
+  FastLED.addLeds<WS2812B, LED_PIN, GRB>(leds[0], NUM_LEDS);
+}
+
+void loop() {
+  FastLED.clear(); // Set all LEDs to black
+
+  // ... example code here ...
+
+  FastLED.show(); // Tell FastLED to show your data
+}
+```
+
+## Static patterns
+
+### Turn on one LED
+
+The following code sets a single pixel at the (x, y) coordinate (0, 0) to White. `CRGB::White` is one of many pre-defined colors in the FastLED library. [See the full list of FastLED predefined colors.](http://fastled.io/docs/struct_c_r_g_b.html)
+
+```cpp
+leds(0, 0) = CRGB::White;
+```
+
+<img width="500" alt="one-pixel" src="https://github.com/michellesh/rainbow-clock/assets/1425027/e0f50774-9b33-4ca4-8128-106d9dcff167" />
+
+
+### Turn on a whole row of LEDs
+
+The following code loops through every value of `x` from 0 to 16 (`WIDTH`) and sets the LED in row **2** at that coordinate to White.
+
+```cpp
+for (int x = 0; x < WIDTH; x++) {
+  leds(x, 2) = CRGB::White;
+}
+```
+
+<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/1369ef5e-9367-4764-9e58-b96fbc8af864" />
+
+
+### Turn on every LED
+
+```cpp
+for (int x = 0; x < WIDTH; x++) {
+  for (int y = 0; y < HEIGHT; y++) {
+    leds(x, y) = CRGB::White;
+  }
+}
+```
+
+
+
+### Make up your own colors
+
+In addition to predefined colors like `CRGB::White`, FastLED also allows you to set colors using two color models: RGB, and HSV (aka HSL).
+
+Sets the pixel at coordinates (0, 0) to the color `rgb(9, 105, 218)`
+
+```cpp
+for (int x = 0; x < WIDTH; x++) {
+  for (int y = 0; y < HEIGHT; y++) {
+    leds(0, 0) = CRGB(9, 105, 218);
+  }
+}
+```
+
+Sets the pixel at coordinates (0, 0) to the color `hsl(212, 92%, 45%)`
+
+```cpp
+for (int x = 0; x < WIDTH; x++) {
+  for (int y = 0; y < HEIGHT; y++) {
+    leds(0, 0) = CHSV(212, 92, 45);
+  }
+}
+```
+
+
+### Make a horizontal rainbow gradient
+
+```cpp
+for (int x = 0; x < WIDTH; x++) {
+  for (int y = 0; y < HEIGHT; y++) {
+    int hue = map(x, 0, WIDTH, 0, 255);
+    leds(x, y) = CHSV(hue, 100, 100);
+  }
+}
+```
+
+## Dynamic patterns ("animating")
+
+### Make one LED blink
+
+Since this example calls `FastLED.show()` multiple times, it shows the entire `loop` function
+
+```cpp
+void loop() {
+  FastLED.clear();
+
+  leds(0, 0) = CRGB::White;
+  FastLED.show();
+  delay(1000);
+
+  leds(0, 0) = CRGB::Black;
+  FastLED.show();
+  delay(1000);
+}
+```
+
+### A scrolling rainbow
+
+
+
