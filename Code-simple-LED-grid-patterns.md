@@ -204,12 +204,12 @@ void loop() {
 Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure)
 
 ```cpp
-int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255                                                
+int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255
 
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
     int hue = map(x, 0, WIDTH, 0, 255);  // calculate a hue for this x value
-    leds(x, y) = CHSV(sinBeat + hue, 255, 255);  // add a sine wave to the hue to make it oscillate
+    leds(x, y) = CHSV(sinBeat + hue, 255, 255);  // add a sine wave to hue to make it oscillate
   }                                                                                         
 }   
 ```
