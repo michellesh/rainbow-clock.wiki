@@ -21,7 +21,7 @@
 
 ## Starting code
 
-Paste this code into your Arduino IDE. The rest of the examples on this page will assume that all of this surrounding code is present. The only part of the code that will change in the examples is what's contained in the `loop` function.
+Paste this code into your Arduino IDE. The rest of the examples on this page will assume that all of this surrounding code is present. The only part of the code that will change in the examples is what's contained in the `loop` function. You don't have to understand all this code to start coding some LED patterns.
 
 ```cpp
 #include <FastLED.h>   // Arduino libraries manager
