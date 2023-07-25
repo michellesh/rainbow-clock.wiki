@@ -56,7 +56,7 @@ The following code sets a single pixel at the (x, y) coordinate (0, 0) to Red. `
 leds(0, 0) = CRGB::Red;
 ```
 
-<img width="500" alt="one-pixel" src="https://github.com/michellesh/rainbow-clock/assets/1425027/e0f50774-9b33-4ca4-8128-106d9dcff167" />
+<img width="500" alt="one-pixel" src="https://github.com/michellesh/rainbow-clock/assets/1425027/0281b5b1-7f78-4808-84f8-c8644c8e9c8e" />
 
 
 ### Turn on a whole row of LEDs
@@ -69,7 +69,7 @@ for (int x = 0; x < WIDTH; x++) {
 }
 ```
 
-<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/1369ef5e-9367-4764-9e58-b96fbc8af864" />
+<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/cf245922-ac62-4168-9979-f20426238309" />
 
 
 ### Turn on every LED
@@ -82,6 +82,7 @@ for (int x = 0; x < WIDTH; x++) {
 }
 ```
 
+<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/f6b21f6f-af42-4a95-9084-b7508d157b7a" />
 
 
 ### Make up your own colors
@@ -131,6 +132,9 @@ for (int x = 0; x < WIDTH; x++) {
   }
 }
 ```
+
+<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/8f052db3-6316-44da-98a1-0fb1df97677e" />
+
 
 ## Dynamic patterns ("animating")
 
