@@ -1,16 +1,16 @@
-- [Prerequisites](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#prerequisites)
-- [Starting code](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#starting-code)
-- [Static patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#static-patterns)
-  - [Turn on one LED](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#turn-on-one-led)
-  - [Turn on a row of LEDs](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#turn-on-a-row-of-leds)
-  - [Turn on every LED](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#turn-on-every-led)
-  - [Make up your own colors](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#make-up-your-own-colors)
-    - [RGB](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#rgb)
-    - [HSV](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#hsv)
-  - [Make a horizontal rainbow gradient](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#make-a-horizontal-rainbow-gradient)
-- [Dynamic patterns (animating)](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#dynamic-patterns-animating)
-  - [Make one LED blink](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#make-one-led-blink)
-  - [Make a scrolling rainbow](https://github.com/michellesh/rainbow-clock/wiki/Code-a-simple-LED-grid-pattern#make-a-scrolling-rainbow)
+- [Prerequisites](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#prerequisites)
+- [Starting code](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#starting-code)
+- [Static patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#static-patterns)
+  - [Turn on one LED](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-one-led)
+  - [Turn on a row of LEDs](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-a-row-of-leds)
+  - [Turn on every LED](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-every-led)
+  - [Make up your own colors](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-up-your-own-colors)
+    - [RGB](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#rgb)
+    - [HSV](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#hsv)
+  - [Make a horizontal rainbow gradient](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-horizontal-rainbow-gradient)
+- [Dynamic patterns (animating)](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#dynamic-patterns-animating)
+  - [Make one LED blink](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-one-led-blink)
+  - [Make a scrolling rainbow](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-scrolling-rainbow)
 
 ## Prerequisites
 
@@ -58,6 +58,20 @@ void loop() {
 }
 ```
 
+### Loop structure
+
+In general, most of the LED code I write uses this structure in the `loop()` function: clear all the LEDs, run code to compute what the LEDs look like on one iteration, then tell FastLED to show that data/send it to the physical LEDs.
+
+```cpp
+void loop() {
+  FastLED.clear(); // Set all LEDs to black
+
+  // ... example code here ...
+
+  FastLED.show(); // Tell FastLED to show your data
+}
+```
+
 ## Static patterns
 
 ### Turn on one LED
@@ -73,7 +87,7 @@ leds(0, 0) = CRGB::Red;
 
 ### Turn on a row of LEDs
 
-The following code loops through every value of `x` from 0 to 16 (`WIDTH`) and sets the LED in row **2** at that coordinate to Red.
+The following code loops through every value of `x` from 0 to `WIDTH` (which is 16) and sets the LED in row **2** at that coordinate to Red.
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
@@ -85,6 +99,8 @@ for (int x = 0; x < WIDTH; x++) {
 
 
 ### Turn on every LED
+
+This one still loops through every value of x, and for each value of x, loop through every value of y from 0 to `HEIGHT` (which is 5)
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
@@ -99,7 +115,7 @@ for (int x = 0; x < WIDTH; x++) {
 
 ### Make up your own colors
 
-In addition to predefined colors like `CRGB::Red`, FastLED also allows you to set colors using two color models: RGB, and HSV (aka HSL).
+In addition to predefined colors like `CRGB::Red`, FastLED also allows you to set colors using two color models: RGB, and HSV (aka HSL). FastLED refers to each as `CRGB` ([CRGB documentation](http://fastled.io/docs/struct_c_r_g_b.html)) and `CHSV` ([CHSV documentation](http://fastled.io/docs/struct_c_h_s_v.html)).
 
 #### RGB
 
@@ -123,7 +139,7 @@ for (int x = 0; x < WIDTH; x++) {
 CHSV(hue, saturation, value)
 ```
 
-`hue`, `saturation`, and `value` are all numbers between 0-255, but an HSL color usually expresses saturation and value as a percentage 0-100. The following code sets all LEDs to the HSL color `(212, 92%, 45%)`. It converts `92%` and `45%` to values 0-255, eg. `92 * 255 / 100`
+`hue`, `saturation`, and `value` are all numbers between 0-255, but an HSL color usually expresses saturation and value as a percentage 0-100. The following code sets all LEDs to the HSL color `(212, 92%, 45%)`. It converts `92%` and `45%` to values in the 0-255 range, eg. `92 * 255 / 100`
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
@@ -136,11 +152,19 @@ for (int x = 0; x < WIDTH; x++) {
 
 ### Make a horizontal rainbow gradient
 
+This one sets each pixel to a custom `CHSV` color instead of a pre-defined color like Red. The HSV color model takes the arguments `(hue, saturation, value)`. Here, we calculate the `hue` as a function of `x`. We do this with the `map()` function which is a handy [built-in Arduino function](https://www.arduino.cc/reference/en/language/functions/math/map/) that lets you convert a number in a range to a different range.
+
+```
+map(value, fromLow, fromHigh, toLow, toHigh)
+```
+
+Here, we're mapping the `x` value from it's range 0-16 (`WIDTH`) to the range of `hue` 0-255. `saturation` and `value` are both at their max of 255.
+
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
     int hue = map(x, 0, WIDTH, 0, 255);
-    leds(x, y) = CHSV(hue, 100, 100);
+    leds(x, y) = CHSV(hue, 255, 255);
   }
 }
 ```
@@ -152,19 +176,21 @@ for (int x = 0; x < WIDTH; x++) {
 
 ### Make one LED blink
 
-Since this example calls `FastLED.show()` multiple times, it shows the entire `loop` function
+_NOTE_ This is the only example that shows the entire `loop()` function. It calls `FastLED.show()` multiple times, so it departs from the basic structure of `FastLED.clear()` -> (code) -> `FastLED.show()`.
+
+This uses the [Arduino built-in delay function](https://www.arduino.cc/reference/en/language/functions/time/delay/) to pause for one second between turning the LED on and off.
 
 ```cpp
 void loop() {
-  FastLED.clear();
+  FastLED.clear();          // Turn all LEDs black
 
-  leds(0, 0) = CRGB::Red;
-  FastLED.show();
-  delay(1000);
+  leds(0, 0) = CRGB::Red;   // Set the pixel to Red
+  FastLED.show();           // Tell FastLED to show your data
+  delay(1000);              // Wait 1 second (1000 milliseconds)
 
-  leds(0, 0) = CRGB::Black;
-  FastLED.show();
-  delay(1000);
+  leds(0, 0) = CRGB::Black; // Turn the pixel off
+  FastLED.show();           // Tell FastLED to show your data
+  delay(1000);              // Wait 1 second (1000 milliseconds)
 }
 ```
 
@@ -174,16 +200,32 @@ void loop() {
 
 ### Make a scrolling rainbow
 
+Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns/#loop-structure)
+
 ```cpp
-int sinBeat = beatsin8(30, 0, 255, 0, 0);                                                   
+int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255                                                
 
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
-    int hue = map(x, 0, WIDTH, 0, 255);
-    leds(x, y) = CHSV(sinBeat + hue, 255, 100);                                             
+    int hue = map(x, 0, WIDTH, 0, 255);  // calculate a hue for this x value
+    leds(x, y) = CHSV(sinBeat + hue, 255, 255);  // add a sine wave to the hue to make it oscillate
   }                                                                                         
 }   
 ```
+
+The `beatsin8` function is a [FastLED beat generator](https://github.com/FastLED/FastLED/blob/master/src/lib8tion.h#L353-L367) which returns a sine wave in a specified number of Beats Per Minute, and with a specified low and high range for the output. The `8` stands for an 8-bit value so the number can range from as low as 0 to as high as 255. The range of a hue is also 0-255 so we will utilize that whole range.
+
+```
+beatsin8(BPM, low8, high8)
+```
+
+Let's talk about why this `sinBeat + hue` part works. The first argument passed to the `CHSV` function, the hue, is an 8-bit number from 0-255. So what happens if we pass in 256? It will wrap around to the beginning and turn into 0. 257 will be 1, 258 will be 2, etc. So here, the `sinBeat` variable is a number oscillating between 0-255. The `hue` variable is also 0-255 as a function of `x`. So when `x` is 2, `hue` is 32 ([an orange-ish color](https://colorpicker.me/#ff8800)), then add `sinBeat` which could be anywhere between 0-255, making the sum anywhere between 32-287, but 287 wraps around to 32.
+
+```cpp
+CHSV(sinBeat + hue, 255, 255);
+```
+
+
 
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/514f9724-fd37-4044-8060-56d11c6feec7" />
 
