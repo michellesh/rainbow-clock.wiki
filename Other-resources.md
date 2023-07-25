@@ -6,7 +6,7 @@
 ### Other guides
 
 - [Adafruit learning system](https://learn.adafruit.com) has a plethora of amazing guides for learning LEDs, Arduino, ESP32, buttons, sensors, and more. [Here are the LED guides](https://learn.adafruit.com/category/leds).
-- [Random Nerd Tutorials](https://randomnerdtutorials.com/) is full of extremely well written guides on ESP32, Arduino, Raspberry Pi, and coding. They were a big inspiration for me to want to write guides.
+- [Random Nerd Tutorials](https://randomnerdtutorials.com/) is full of guides on ESP32, Arduino, Raspberry Pi, and coding. Their guides are extremely well written, clear, and thorough. They were a big inspiration for me to want to write guides.
   - [Random Nerd Tutorial's ESP32 troubleshooting guide](https://randomnerdtutorials.com/esp32-troubleshooting-guide/)
 
 
