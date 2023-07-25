@@ -13,6 +13,7 @@ Paste this code into your Arduino IDE. The rest of the examples on this page wil
 
 ```cpp
 #include <FastLED.h>   // Arduino libraries manager
+
 #include "LEDGrid.h"
 
 #define LED_PIN 13                // pin D13 on the ESP32
@@ -87,22 +88,34 @@ for (int x = 0; x < WIDTH; x++) {
 
 In addition to predefined colors like `CRGB::Red`, FastLED also allows you to set colors using two color models: RGB, and HSV (aka HSL).
 
-Sets the pixel at coordinates (0, 0) to the color `rgb(9, 105, 218)`
+#### RGB
+
+```
+CRGB(red, green, blue)
+```
+
+`red`, `green`, and `blue` are values between 0-255. The following code sets all LEDs to the RGB color `(9, 105, 218)`
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
-    leds(0, 0) = CRGB(9, 105, 218);
+    leds(x, y) = CRGB(9, 105, 218);
   }
 }
 ```
 
-Sets the pixel at coordinates (0, 0) to the color `hsl(212, 92%, 45%)`
+#### HSV
+
+```
+CHSV(hue, saturation, value)
+```
+
+`hue`, `saturation`, and `value` are all numbers between 0-255, but an HSL color usually expresses saturation and value as a percentage 0-100. The following code sets all LEDs to the HSL color `(212, 92%, 45%)`. It converts `92%` and `45%` to values 0-255, eg. `92 * 255 / 100`
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
-    leds(0, 0) = CHSV(212, 92, 45);
+    leds(x, y) = CHSV(212, 92 * 255 / 100, 45 * 255 / 100);
   }
 }
 ```
