@@ -61,6 +61,11 @@ leds(0, 0) = CRGB::Red;
 
 This code sets a single pixel at the (x, y) coordinate (0, 0) to Red. `CRGB::Red` is one of many pre-defined colors in the FastLED library. [See the full list of FastLED predefined colors.](http://fastled.io/docs/struct_c_r_g_b.html)
 
+_NOTE_ If the pixel that turned on is not at the bottom left, you probably need to change the `START_PIXEL` variable towards the top of the file. See [LED grid layout](https://github.com/michellesh/rainbow-clock/wiki/LED-grid-layout) for more details.
+```cpp
+#define START_PIXEL LEDGrid::TOP_LEFT // change to LEDGrid::BOTTOM_LEFT, or vice versa
+```
+
 
 ### Turn on a row of LEDs
 
@@ -87,7 +92,7 @@ for (int x = 0; x < WIDTH; x++) {
 }
 ```
 
-This one still loops through every value of x, and for each value of x, loop through every value of y from 0 to `HEIGHT` (which is 5)
+This one still loops through every value of x, and for each value of x, loop through every value of y from 0 to `HEIGHT` (which is 5). You can also think of `x` as column and `y` as row.
 
 
 ### Make up your own colors
@@ -100,7 +105,7 @@ In addition to predefined colors like `CRGB::Red`, FastLED also allows you to se
 CRGB(red, green, blue)
 ```
 
-`red`, `green`, and `blue` are values between 0-255. The following code sets all LEDs to the RGB color `(9, 105, 218)`
+`red`, `green`, and `blue` are values between 0-255. The following code sets all LEDs to the RGB color `(9, 105, 218)` ([a rich blue color](https://colorpicker.me/#0969da))
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
@@ -196,7 +201,7 @@ The [Arduino built-in delay function](https://www.arduino.cc/reference/en/langua
 
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/514f9724-fd37-4044-8060-56d11c6feec7" />
 
-Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure):
+(Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure):)
 
 ```cpp
 int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255
@@ -233,7 +238,7 @@ Let's talk about why this `sinBeat + hue` part works.
 - The `sinBeat` variable we've already defined as a number oscillating in the range 0-255
 - The `hue` variable is calculated as a function of `x` and converted to a number in the range 0-255. So when `x` is 2, `hue` is 32 ([red-ish-orange](https://colorpicker.me/#ff8800)) 
 - The sum `sinBeat + hue` is passed into the first argument of the `CHSV` function. According to the [documentation](http://fastled.io/docs/struct_c_h_s_v.html) the first argument, the hue, is a `uint8_t` - an 8-bit number from 0-255. So what happens if we pass in 256? It will wrap around to the beginning and turn into 0. This will always happen when you set any `uint8_t` variable to 256. Similarly 257 will be 1, 258 will be 2, etc.
-- For example: when `x` is 2, `hue` is 32 ([red-ish-orange](https://colorpicker.me/#ff8800)), then add `sinBeat` which oscillates between 0-255, making the sum oscillate between 32-287, but 287 wraps around to 32.
+- Example: if we have `x` = 2, `hue` becomes 32 ([red-ish-orange](https://colorpicker.me/#ff8800)), then we add `sinBeat` which oscillates between 0-255, making the sum oscillate between 32-287, but 287 wraps around to 32. So the color at column 2 is oscillating from red-ish-orange, to the end of the rainbow, wraps to the beginning, then to 32, then reverses all the way back.
 
 
 
