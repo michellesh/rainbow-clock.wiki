@@ -120,7 +120,7 @@ In addition to predefined colors like `CRGB::Red`, FastLED also allows you to se
 
 #### RGB
 
-```
+```cpp
 CRGB(red, green, blue)
 ```
 
@@ -136,7 +136,7 @@ for (int x = 0; x < WIDTH; x++) {
 
 #### HSV
 
-```
+```cpp
 CHSV(hue, saturation, value)
 ```
 
@@ -155,7 +155,7 @@ for (int x = 0; x < WIDTH; x++) {
 
 This one sets each pixel to a custom `CHSV` color instead of a pre-defined color like Red. The HSV color model takes the arguments `(hue, saturation, value)`. Here, we calculate the `hue` as a function of `x`. We do this with the `map()` function which is a handy [built-in Arduino function](https://www.arduino.cc/reference/en/language/functions/math/map/) that lets you convert a number in a range to a different range.
 
-```
+```cpp
 map(value, fromLow, fromHigh, toLow, toHigh)
 ```
 
@@ -216,7 +216,7 @@ for (int x = 0; x < WIDTH; x++) {
 
 The `beatsin8` function is a [FastLED beat generator](https://github.com/FastLED/FastLED/blob/master/src/lib8tion.h#L353-L367) which returns a sine wave in a specified number of Beats Per Minute, and with a specified low and high range for the output. The `8` stands for an 8-bit value so the number can range from as low as 0 to as high as 255. The range of a hue is also 0-255 so we will utilize that whole range.
 
-```
+```cpp
 beatsin8(BPM, low8, high8)
 ```
 
