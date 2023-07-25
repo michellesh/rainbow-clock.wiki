@@ -5,14 +5,14 @@
 
 ### Code wont upload
 
-- Try cycling power: Unplug and replug USB cable
-- Click the reset button on ESP32
+- Try cycling power: Unplug and replug USB cable.
+- Check that you have the ESP32 board selected in the Tools -> Port menu. If it is not showing up in the menu, see the next section.
 
 
 
 ### ESP32 not showing up in Port menu in Arduino IDE
 
-- Try cycling power: Unplug and replug USB cable
+- Try cycling power: Unplug and replug USB cable.
 - Try a different USB cable. The cable that came with your clock should work, but strange things happen. Make sure the cable is not power-only and is data sync capable.
 - The LEDs might be using too much power. Try disconnecting the LEDs from the board by opening the clock and disconnecting the plastic LED connector. Then unplug the USB from your computer and plug it back in. If this fixes it you might have uploaded code that was resulting in the LEDs using too much power, for example turning all the LEDs on white at full brightness. Try uploading new code that uses less power (eg. lower brightness, fewer LEDs on, or a lower power-consuming color like Red)
 - Double check all the steps in this guide for installing the ESP32 on the Arduino IDE: [Installing ESP32 board in Arduino IDE 1](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/) and [Installing ESP32 board in Arduino IDE 2](https://randomnerdtutorials.com/installing-esp32-arduino-ide-2-0/)
