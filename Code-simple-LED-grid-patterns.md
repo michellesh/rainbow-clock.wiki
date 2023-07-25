@@ -9,12 +9,12 @@
     - [RGB](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#rgb)
     - [HSV](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#hsv)
   - [Make a horizontal rainbow gradient](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-horizontal-rainbow-gradient)
-    - [`map()`](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#map)
+    - [`map()` function](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#map-function)
 - [Dynamic patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#dynamic-patterns)
   - [Make one LED blink](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-one-led-blink)
-    - [`delay()`](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#delay)
+    - [`delay()` function](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#delay-function)
   - [Make a scrolling rainbow](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-scrolling-rainbow)
-    - [`beatsin8()`](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#beatsin8)
+    - [`beatsin8()` function](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#beatsin8-function)
     - [8-bit integers](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#8-bit-integers)
 - [What's next](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#whats-next)
 
@@ -153,7 +153,7 @@ for (int x = 0; x < WIDTH; x++) {
 
 This one sets each pixel to a custom `CHSV` color instead of a pre-defined color like Red. The HSV color model takes the arguments `(hue, saturation, value)`. `saturation` and `value` are both at their max of 255. We calculate the `hue` as a function of `x`. We do this with the `map()` function.
 
-#### `map()`
+#### `map()` function
 
 ```cpp
 map(value, fromLow, fromHigh, toLow, toHigh)
@@ -192,7 +192,7 @@ _NOTE_ This is the only example that shows the entire `loop()` function. It call
 This code sets a single pixel to Red, tells FastLED to show that pixel, then uses the `delay()` function to pause for one second, then turns that LED to Black (off), show, pause.
 
 
-#### `delay()`
+#### `delay()` function
 
 ```cpp
 delay(milliseconds)
@@ -223,7 +223,7 @@ for (int x = 0; x < WIDTH; x++) {
 This one creates a sine wave using `beatsin8()` to get a value that oscillates between a given range over "time" (ie. as the loop gets called over and over). It uses that sine wave to offset the hue, so that the hue at a given column is changing, creating the illusion that the whole picture is moving back and forth.
 
 
-#### `beatsin8()`
+#### `beatsin8()` function
 
 ```cpp
 int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255 
