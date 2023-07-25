@@ -155,11 +155,25 @@ void loop() {
   delay(1000);
 }
 ```
+
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/235bfde5-0a9b-436b-b5d2-b318376464c2" />
 
 
 
 ### A scrolling rainbow
+
+```cpp
+int sinBeat = beatsin8(30, 0, 255, 0, 0);                                                   
+
+for (int x = 0; x < WIDTH; x++) {
+  for (int y = 0; y < HEIGHT; y++) {
+    int hue = map(x, 0, WIDTH, 0, 255);
+    leds(x, y) = CHSV(sinBeat + hue, 255, 100);                                             
+  }                                                                                         
+}   
+```
+
+<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/514f9724-fd37-4044-8060-56d11c6feec7" />
 
 
 
