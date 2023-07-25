@@ -34,7 +34,7 @@ void setup() {
 }
 ```
 
-On every iteration of the loop, the `handleButtonState` function reads the current state of the button and checks if a click or a long press has occurred. See the next section for more details.
+On every iteration of the loop, the `handleButtonState` function reads the current state of the button and checks if a click or a long press has occurred, and if one has, it handles it by calling the necessary functions in the clock code. The code within the function is explained further below.
 
 ```cpp
 void loop() {
@@ -80,6 +80,52 @@ void handleButtonState() {
     rtc.setTime(0, c.minute, c.hour, DAY, MONTH, YEAR);
   }
 }
+```
+
+#### How it works
+
+On the first line, `readState` is called, (a function defined on the Button class, and is explained further below) which reads the state of the button from the pin on the ESP32 and determines if a click or a long press occurred.
+```cpp
+button.readState();
+```
+
+If a long press occurred, we go to the next mode. Long pressing over and over will continuously cycle through all 4 modes: `SHOW_TIME`, `EDIT_HOUR`, `EDIT_MINUTE_DIGIT_1`, `EDIT_MINUTE_DIGIT_2`. Then since 4 % 4 = 0, use `% NUM_MODES` to wrap back to 0 when we reach the last mode. 0 -> 1 -> 2 -> 3 -> 0 -> etc
+```cpp
+if (button.longPressed()) {
+  // Go to next mode when button is long pressed
+  c.mode = (c.mode + 1) % NUM_MODES;
+}
+```
+
+If a click occurred, figure out which edit mode we're in. (If we're not in edit mode, it will run through all this code without anything happening.) In each `if` block, edit the digit: hour digit, left minute digit, etc. Then set that new time with `rtc.setTime`. 
+```cpp
+if (button.clicked()) {
+  if (c.mode == EDIT_HOUR) {
+    // ...
+  } else if (c.mode == EDIT_MINUTE_DIGIT_1) {
+    // ...
+  } else if (c.mode == EDIT_MINUTE_DIGIT_2) {
+    // ...
+  }
+  rtc.setTime(0, c.minute, c.hour, DAY, MONTH, YEAR);
+}
+```
+
+Jumping in to what happens within one of the `if` blocks, increment the hour digit, then since 24 % 24 = 0, use `%= 24` to wrap back to 0 when reaching 24.
+```cpp
+if (c.mode == EDIT_HOUR) {
+  c.hour++;
+  c.hour %= 24;
+} ...
+```
+
+The right minute digit is a bit special because once it wraps from 9 -> 10, the right minute digit will change from 9 -> 0 and the left minute digit will increase by 1. But we already set the left minute in the previous edit mode, so we want to keep it the same as it was. So every time we increment to a digit that is divisible by 10, subtract 10 to keep the left minute digit the same as it was.
+```cpp
+c.minute++;
+if (c.minute % 10 == 0) {
+  c.minute -= 10;
+}
+c.minute %= 60;
 ```
 
 ## [Button.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Button.h) class
