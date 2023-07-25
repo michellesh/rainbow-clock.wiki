@@ -1,6 +1,6 @@
 ### Get the code
 
-In the Arduino IDE, open a new file and paste the following. Alternatively, you can download the code on the [rainbow-clock github](https://github.com/michellesh/rainbow-clock), then in the Arduino IDE open the file rainbow-clock-main > examples > upload-code-test > upload-code-test.ino
+In the Arduino IDE, open a new file and paste the following. Alternatively, you can download the code from this github [rainbow-clock/examples/upload-code-test](https://github.com/michellesh/rainbow-clock/tree/main/examples/upload-code-test), then in the Arduino IDE open the file upload-code-test.ino
 
 ```cpp
 void setup() {
