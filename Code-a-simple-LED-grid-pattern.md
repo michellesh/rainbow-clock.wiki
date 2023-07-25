@@ -7,7 +7,7 @@
 - ESP32 board installed
 - `LEDGrid.h`
 
-## Starting code structure
+## Starting code
 
 Paste this code into your Arduino IDE. The rest of the examples on this page will assume that all of this surrounding code is present. The only part of the code that will change in the examples is what's contained in the `loop` function.
 
@@ -59,7 +59,7 @@ leds(0, 0) = CRGB::Red;
 <img width="500" alt="one-pixel" src="https://github.com/michellesh/rainbow-clock/assets/1425027/0281b5b1-7f78-4808-84f8-c8644c8e9c8e" />
 
 
-### Turn on a whole row of LEDs
+### Turn on a row of LEDs
 
 The following code loops through every value of `x` from 0 to 16 (`WIDTH`) and sets the LED in row **2** at that coordinate to Red.
 
@@ -160,7 +160,7 @@ void loop() {
 
 
 
-### A scrolling rainbow
+### Make a scrolling rainbow
 
 ```cpp
 int sinBeat = beatsin8(30, 0, 255, 0, 0);                                                   
