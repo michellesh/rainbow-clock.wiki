@@ -27,7 +27,7 @@
 
 ## Starting code
 
-Download the two files from this folder: [rainbow-clock/examples/starting-code](https://github.com/michellesh/rainbow-clock/tree/main/examples/starting-code). The rest of the examples on this page will assume that all of this surrounding code is present. The only part of the code that will change in the examples is what's contained in the `loop()` function. You don't have to understand all this code to start coding some LED patterns!
+Download this folder which contains two files: [rainbow-clock/examples/starting-code](https://github.com/michellesh/rainbow-clock/tree/main/examples/starting-code) and open "starting-code.ino" in the Arduino IDE. The rest of the examples on this page will assume that all of this surrounding code is present. The only part of the code that will change in the examples is what's contained in the `loop()` function. You don't have to understand all this code to start coding some LED patterns!
 
 You can paste code from the examples below directly into the Arduino IDE editor where the comment is highlighted below:
 
