@@ -155,6 +155,9 @@ void loop() {
   delay(1000);
 }
 ```
+<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/235bfde5-0a9b-436b-b5d2-b318376464c2" />
+
+
 
 ### A scrolling rainbow
 
