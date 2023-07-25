@@ -8,25 +8,33 @@ This page will walk through all the parts of the code that have to do with readi
 
 ## Button code in [rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/rainbow-clock.ino)
 
+Include the Button.h class file in this repository.
+
 ```cpp
 #include "Button.h"
 ```
+
+Define the pin number the button is soldered to on the ESP32.
 
 ```cpp
 // Button variables
 #define BUTTON_PIN 15 // pin D15 on the ESP32
 ```
 
+Create an instance of the button class named `button`, tell it the pin number we defined.
 ```cpp
 Button button(BUTTON_PIN);
 ```
 
+The `setupButton` function configures the specified pin to behave as an input.
 ```cpp
 void setup() {
   // Tell the button object which pin to read from
   button.setupButton();
 }
 ```
+
+On every iteration of the loop, the `handleButtonState` function reads the current state of the button and checks if a click or a long press has occurred. See the next section for more details.
 
 ```cpp
 void loop() {
