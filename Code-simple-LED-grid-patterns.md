@@ -1,5 +1,6 @@
 - [Prerequisites](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#prerequisites)
 - [Starting code](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#starting-code)
+  - [Loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure)
 - [Static patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#static-patterns)
   - [Turn on one LED](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-one-led)
   - [Turn on a row of LEDs](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-a-row-of-leds)
@@ -8,7 +9,7 @@
     - [RGB](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#rgb)
     - [HSV](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#hsv)
   - [Make a horizontal rainbow gradient](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-horizontal-rainbow-gradient)
-- [Dynamic patterns (animating)](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#dynamic-patterns-animating)
+- [Dynamic patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#dynamic-patterns)
   - [Make one LED blink](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-one-led-blink)
   - [Make a scrolling rainbow](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-scrolling-rainbow)
 
@@ -172,7 +173,7 @@ for (int x = 0; x < WIDTH; x++) {
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/8f052db3-6316-44da-98a1-0fb1df97677e" />
 
 
-## Dynamic patterns ("animating")
+## Dynamic patterns
 
 ### Make one LED blink
 
