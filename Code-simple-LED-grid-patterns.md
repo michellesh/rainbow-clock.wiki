@@ -227,7 +227,7 @@ int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255
 
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
-    int hue = map(x, 0, WIDTH, 0, 255);  // calculate a hue for this x value
+    int hue = map(x, 0, WIDTH, 0, 255);  // map the current x from 0-WIDTH to a hue in the range 0-255
     leds(x, y) = CHSV(sinBeat + hue, 255, 255);  // add a sine wave to hue to make it oscillate
   }                                                                                         
 }   
@@ -239,10 +239,10 @@ for (int x = 0; x < WIDTH; x++) {
 #### `beatsin8()`
 
 ```cpp
-beatsin8(BPM, low8, high8)
+int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255 
 ```
 
-The `beatsin8` function is a [FastLED beat generator](https://github.com/FastLED/FastLED/blob/master/src/lib8tion.h#L353-L367) which returns a sine wave in a specified number of Beats Per Minute, and with a specified low and high range for the output. The `8` stands for an 8-bit value so the number can range from as low as 0 to as high as 255. The range of a hue is also 0-255 so we will utilize that whole range.
+The `beatsin8` function is a [FastLED beat generator](https://github.com/FastLED/FastLED/blob/master/src/lib8tion.h#L353-L367) which returns a sine wave in a specified Beats Per Minute, and with a specified low and high range for the output. The `8` stands for an 8-bit value so the number can range from as low as 0 to as high as 255. The range of a hue is also 0-255 so we will utilize that whole range.
 
 
 #### 8-bit integers
