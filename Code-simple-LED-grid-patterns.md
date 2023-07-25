@@ -61,23 +61,26 @@ void loop() {
 
 ### Loop structure
 
-In general, most of the LED code I write uses this structure in the `loop()` function: clear all the LEDs, run code to compute what the LEDs look like on one iteration, then tell FastLED to show that data/send it to the physical LEDs.
+Most of the time the LED code I write uses this structure in the `loop()` function: 
+1. clear all the LEDs
+2. run code to compute what the LEDs look like on one iteration
+3. tell FastLED to send that data to the physical LEDs
 
 ```cpp
 void loop() {
   FastLED.clear(); // Set all LEDs to black
 
-  // ... example code here ...
+  // ... code here ...
 
   FastLED.show(); // Tell FastLED to show your data
 }
 ```
 
+Assume this loop structure in all the following examples unless otherwise specified.
+
 ## Static patterns
 
 ### Turn on one LED
-
-The following code sets a single pixel at the (x, y) coordinate (0, 0) to Red. `CRGB::Red` is one of many pre-defined colors in the FastLED library. [See the full list of FastLED predefined colors.](http://fastled.io/docs/struct_c_r_g_b.html)
 
 ```cpp
 leds(0, 0) = CRGB::Red;
@@ -85,10 +88,10 @@ leds(0, 0) = CRGB::Red;
 
 <img width="500" alt="one-pixel" src="https://github.com/michellesh/rainbow-clock/assets/1425027/0281b5b1-7f78-4808-84f8-c8644c8e9c8e" />
 
+This code sets a single pixel at the (x, y) coordinate (0, 0) to Red. `CRGB::Red` is one of many pre-defined colors in the FastLED library. [See the full list of FastLED predefined colors.](http://fastled.io/docs/struct_c_r_g_b.html)
+
 
 ### Turn on a row of LEDs
-
-The following code loops through every value of `x` from 0 to `WIDTH` (which is 16) and sets the LED in row **2** at that coordinate to Red.
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
@@ -98,10 +101,10 @@ for (int x = 0; x < WIDTH; x++) {
 
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/cf245922-ac62-4168-9979-f20426238309" />
 
+This code loops through every value of `x` from 0 to `WIDTH` (which is 16) and sets the LED in row **2** at that coordinate to Red.
+
 
 ### Turn on every LED
-
-This one still loops through every value of x, and for each value of x, loop through every value of y from 0 to `HEIGHT` (which is 5)
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
@@ -112,6 +115,8 @@ for (int x = 0; x < WIDTH; x++) {
 ```
 
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/f6b21f6f-af42-4a95-9084-b7508d157b7a" />
+
+This one still loops through every value of x, and for each value of x, loop through every value of y from 0 to `HEIGHT` (which is 5)
 
 
 ### Make up your own colors
@@ -153,7 +158,6 @@ for (int x = 0; x < WIDTH; x++) {
 
 ### Make a horizontal rainbow gradient
 
-
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
@@ -188,7 +192,7 @@ Here, we're mapping the `x` value from it's range 0-16 (`WIDTH`) to the range of
 
 ### Make one LED blink
 
-_NOTE_ This is the only example that shows the entire `loop()` function. It calls `FastLED.show()` multiple times, so it departs from the basic structure of `FastLED.clear()` -> (code) -> `FastLED.show()`.
+_NOTE_ This is the only example that shows the entire `loop()` function. It calls `FastLED.show()` multiple times, so it departs from the loop structure of `FastLED.clear()` -> (code) -> `FastLED.show()` used everywhere else in this file.
 
 ```cpp
 void loop() {
