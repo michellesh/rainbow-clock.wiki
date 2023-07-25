@@ -9,9 +9,13 @@
     - [RGB](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#rgb)
     - [HSV](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#hsv)
   - [Make a horizontal rainbow gradient](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-horizontal-rainbow-gradient)
+    - [`map()`](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#map)
 - [Dynamic patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#dynamic-patterns)
   - [Make one LED blink](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-one-led-blink)
+    - [`delay()`](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#delay)
   - [Make a scrolling rainbow](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-scrolling-rainbow)
+    - [`beatsin8()`](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#beatsin8)
+    - [8-bit integers](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#8-bit-integers)
 - [What's next](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#whats-next)
 
 ## Prerequisites
