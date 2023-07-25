@@ -200,7 +200,7 @@ void loop() {
 
 ### Make a scrolling rainbow
 
-Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns/#loop-structure)
+Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure)
 
 ```cpp
 int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255                                                
