@@ -153,13 +153,6 @@ for (int x = 0; x < WIDTH; x++) {
 
 ### Make a horizontal rainbow gradient
 
-This one sets each pixel to a custom `CHSV` color instead of a pre-defined color like Red. The HSV color model takes the arguments `(hue, saturation, value)`. Here, we calculate the `hue` as a function of `x`. We do this with the `map()` function which is a handy [built-in Arduino function](https://www.arduino.cc/reference/en/language/functions/math/map/) that lets you convert a number in a range to a different range.
-
-```cpp
-map(value, fromLow, fromHigh, toLow, toHigh)
-```
-
-Here, we're mapping the `x` value from it's range 0-16 (`WIDTH`) to the range of `hue` 0-255. `saturation` and `value` are both at their max of 255.
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
@@ -172,14 +165,30 @@ for (int x = 0; x < WIDTH; x++) {
 
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/8f052db3-6316-44da-98a1-0fb1df97677e" />
 
+#### How it works
+
+This one sets each pixel to a custom `CHSV` color instead of a pre-defined color like Red. The HSV color model takes the arguments `(hue, saturation, value)`. Here, we calculate the `hue` as a function of `x`. We do this with the `map()` function.
+
+#### `map()`
+
+```cpp
+map(value, fromLow, fromHigh, toLow, toHigh)
+```
+
+The Arduino `map()` function is a handy [built-in Arduino function](https://www.arduino.cc/reference/en/language/functions/math/map/) that lets you convert a number in a range to a different range.
+
+```cpp
+int hue = map(x, 0, WIDTH, 0, 255);
+```
+
+Here, we're mapping the `x` value from it's range 0-16 (`WIDTH`) to the range of `hue` 0-255. `saturation` and `value` are both at their max of 255.
+
 
 ## Dynamic patterns
 
 ### Make one LED blink
 
 _NOTE_ This is the only example that shows the entire `loop()` function. It calls `FastLED.show()` multiple times, so it departs from the basic structure of `FastLED.clear()` -> (code) -> `FastLED.show()`.
-
-This uses the [Arduino built-in delay function](https://www.arduino.cc/reference/en/language/functions/time/delay/) to pause for one second between turning the LED on and off.
 
 ```cpp
 void loop() {
@@ -197,11 +206,21 @@ void loop() {
 
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/235bfde5-0a9b-436b-b5d2-b318376464c2" />
 
+This uses the `delay()` function to pause for one second between turning the LED on and off.
+
+#### `delay()`
+
+```cpp
+delay(milliseconds)
+```
+
+The [Arduino built-in delay function](https://www.arduino.cc/reference/en/language/functions/time/delay/) pauses the program for a specified number of milliseconds before running the next line of code.
+
 
 
 ### Make a scrolling rainbow
 
-Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure)
+Going back to our original [loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure):
 
 ```cpp
 int sinBeat = beatsin8(30, 0, 255);   // 30 beats per minute, range 0-255
@@ -214,21 +233,33 @@ for (int x = 0; x < WIDTH; x++) {
 }   
 ```
 
-The `beatsin8` function is a [FastLED beat generator](https://github.com/FastLED/FastLED/blob/master/src/lib8tion.h#L353-L367) which returns a sine wave in a specified number of Beats Per Minute, and with a specified low and high range for the output. The `8` stands for an 8-bit value so the number can range from as low as 0 to as high as 255. The range of a hue is also 0-255 so we will utilize that whole range.
+<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/514f9724-fd37-4044-8060-56d11c6feec7" />
+
+
+#### `beatsin8()`
 
 ```cpp
 beatsin8(BPM, low8, high8)
 ```
 
-Let's talk about why this `sinBeat + hue` part works. The first argument passed to the `CHSV` function, the hue, is an 8-bit number from 0-255. So what happens if we pass in 256? It will wrap around to the beginning and turn into 0. 257 will be 1, 258 will be 2, etc. So here, the `sinBeat` variable is a number oscillating between 0-255. The `hue` variable is also 0-255 as a function of `x`. So when `x` is 2, `hue` is 32 ([an orange-ish color](https://colorpicker.me/#ff8800)), then add `sinBeat` which could be anywhere between 0-255, making the sum anywhere between 32-287, but 287 wraps around to 32.
+The `beatsin8` function is a [FastLED beat generator](https://github.com/FastLED/FastLED/blob/master/src/lib8tion.h#L353-L367) which returns a sine wave in a specified number of Beats Per Minute, and with a specified low and high range for the output. The `8` stands for an 8-bit value so the number can range from as low as 0 to as high as 255. The range of a hue is also 0-255 so we will utilize that whole range.
+
+
+#### 8-bit integers
 
 ```cpp
 CHSV(sinBeat + hue, 255, 255);
 ```
 
+Let's talk about why this `sinBeat + hue` part works. 
+- The `sinBeat` variable we've already defined as a number oscillating in the range 0-255
+- The `hue` variable is calculated as a function of `x` and converted to a number in the range 0-255. So when `x` is 2, `hue` is 32 ([red-ish-orange](https://colorpicker.me/#ff8800)) 
+- The sum `sinBeat + hue` is passed into the first argument of the `CHSV` function. According to the [documentation](http://fastled.io/docs/struct_c_h_s_v.html) the first argument, the hue, is a `uint8_t` - an 8-bit number from 0-255. So what happens if we pass in 256? It will wrap around to the beginning and turn into 0. This will always happen when you set any `uint8_t` variable to 256. Similarly 257 will be 1, 258 will be 2, etc.
+- For example: when `x` is 2, `hue` is 32 ([red-ish-orange](https://colorpicker.me/#ff8800)), then add `sinBeat` which oscillates between 0-255, making the sum oscillate between 32-287, but 287 wraps around to 32.
 
 
-<img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/514f9724-fd37-4044-8060-56d11c6feec7" />
+
+
 
 
 
