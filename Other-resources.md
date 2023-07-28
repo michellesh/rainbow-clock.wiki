@@ -3,6 +3,11 @@
 - The Arduino IDE comes with loads of well explained examples. In the Arduino IDE go to File -> Examples. Most libraries you install like FastLED also include examples that show up in the same File -> Examples menu after you install the library.
 
 
+### LEDs
+
+- [Adafruit NeoPixel Überguide](https://learn.adafruit.com/adafruit-neopixel-uberguide): Everything you need to know about NeoPixels. Best practices, wiring, power, software, and more.
+
+
 ### Other guides
 
 - [Adafruit learning system](https://learn.adafruit.com) has a plethora of amazing guides for learning LEDs, Arduino, ESP32, buttons, sensors, and more. [Here are the LED guides](https://learn.adafruit.com/category/leds).
