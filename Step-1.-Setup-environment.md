@@ -1,5 +1,7 @@
+In order to start writing code for the Rainbow Clock, you'll need to set up your computer. Complete all 4 steps below:
+
 1. [**Download and install the Arduino IDE**]()
-2. [**Install the ESP32 board**]() to add
+2. [**Install the ESP32 board within the Arduino IDE**]()
 3. [**Install libraries (FastLED and ESP32Time) with Arduino IDE**]()
 4. [**Test uploading code to the Rainbow Clock's ESP32**]()
 
@@ -15,7 +17,7 @@ Arduino IDE has two versions, Arduino IDE 2 and Legacy IDE (1.8.X). I recommend 
 
  
 
-## Install the ESP32 board
+## Install the ESP32 board within the Arduino IDE
 
 Now that you have the Arduino IDE, you'll need to install the ESP32 board within the IDE. The IDE comes ready to upload code to Arduino boards, but the ESP32 board needs to be added separately.
 
