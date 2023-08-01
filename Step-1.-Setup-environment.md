@@ -16,13 +16,18 @@ Arduino IDE has two versions, Arduino IDE 2 and Legacy IDE (1.8.X). I recommend 
   - Also if you want: [Arduino's step-by-step guide on downloading and installing Arduino IDE 2!](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing)
 - [Legacy IDE (1.8.X) software download page](https://www.arduino.cc/en/software#legacy-ide-18x)
 
+Once you have the Arduino IDE installed, start it, and it should look like this:
+
+<img width="" src="" />
+
+Now that you have the Arduino IDE installed, come back to this page and start on the next step!
  
 
 ## 2. Add the ESP32 board within the Arduino IDE
 
 Now that you have the Arduino IDE, you'll need to install the ESP32 board add-on within the IDE. (The IDE comes ready to upload code to Arduino boards, but the ESP32 boards are special and need to be added separately.)
 
-The steps and screenshots below are copied directly from this guide: [Installing ESP32 Board in Arduino IDE 2](https://randomnerdtutorials.com/installing-esp32-arduino-ide-2-0/).
+The steps and screenshots below are copied directly from this guide: [Installing ESP32 Board in Arduino IDE 2](https://randomnerdtutorials.com/installing-esp32-arduino-ide-2-0/) except below I took all my own screenshots.
 
 (If you have Legacy IDE 1.8.X, the steps are the exact same, but the screenshots won't quite match. Here's a guide specifically for Legacy IDE: [Installing ESP32 Board in Legacy Arduino IDE 1](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/))
 
@@ -127,6 +132,8 @@ Make sure your Rainbow Clock is plugged into your computer. On the top drop-down
 Under "BOARDS" on the left, type "ESP32 Dev Module" to filter, and then select **ESP32 Dev Module**. 
 
 Under "PORTS" on the right, select your board. It may have a different name other than `COM`, like `/dev/cu.SLAB_USBtoUART`, or `/dev/cu.usbserial-0001`.
+
+Click "OK" to confim.
 
 
 ##### 4d. Click the upload button
