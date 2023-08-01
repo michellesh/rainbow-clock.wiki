@@ -27,16 +27,19 @@
 
 ## Starter code
 
-Download this zip which contains two files: [rainbow-clock/examples/rainbow-clock-starter-code.zip](https://github.com/michellesh/rainbow-clock/blob/main/examples/rainbow-clock-starter-code.zip). Once unzipped, open the folder and open the file "rainbow-clock-starter-code.ino" in the Arduino IDE. The rest of the examples on this page will assume that all of this surrounding code is present. The only part of the code that will change in the examples is what's contained in the `loop()` function. You don't have to understand all this code to start coding some LED patterns!
+Download this zip which contains two files: [rainbow-clock/examples/rainbow-clock-starter-code.zip](https://github.com/michellesh/rainbow-clock/blob/main/examples/rainbow-clock-starter-code.zip). Once unzipped, open the folder. There should be two files in the folder: `LEDGrid.h` and `rainbow-clock-starter-code.ino`. Open the file "rainbow-clock-starter-code.ino" in the Arduino IDE. 
 
-You can paste code from the examples below directly into the Arduino IDE editor where the comment is highlighted below:
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/ee51a9f9-e260-438c-88fa-2b0d61951a46" />
 
-<img width="527" alt="image" src="https://github.com/michellesh/rainbow-clock/assets/1425027/70667d15-ba7a-4782-a301-97f54f27e3a9">
+_**The rest of the examples on this page will assume that all of this surrounding starter code is present. Paste code from the examples below directly into the Arduino IDE editor where the comment `// ... code here ...` is highlighted in the screenshot below.**_
 
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/3f7f8d7a-fa06-4b15-8e90-58ca286275eb" />
+
+(You don't have to understand all this code to start coding some LED patterns!)
 
 ### Loop structure
 
-Most of the time the LED code I write uses this structure in the `loop()` function: 
+The `loop()` function runs over and over forever. This loop function we're using here follows this flow: 
 1. clear all the LEDs
 2. run code to compute what the LEDs look like on one iteration
 3. tell FastLED to send that data to the physical LEDs
