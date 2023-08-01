@@ -18,9 +18,10 @@ Arduino IDE has two versions, Arduino IDE 2 and Legacy IDE (1.8.X). I recommend 
 
 Once you have the Arduino IDE installed, start it, and it should look like this:
 
-<img width="" src="" />
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/5321aa43-f68c-4303-993a-739d8f5d7470" />
 
-Now that you have the Arduino IDE installed, come back to this page and start on the next step!
+
+You now have the Arduino IDE installed!
  
 
 ## 2. Add the ESP32 board within the Arduino IDE
@@ -36,9 +37,9 @@ To add ESP32 to Arduino IDE:
 
 ##### 2a. Open Preferences
 
-Go to `Arduino IDE > Preferences` for Mac users. For Windows users: `File > Preferences`.
+Go to `File > Preferences` for Windows users. For Mac users: `Arduino IDE > Preferences`.
 
-![](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2021/05/Arduino-2-0-File-Preferences.png?w=718&quality=100&strip=all&ssl=1)
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/56a5cf6d-7946-4605-8ed7-a8bdbd562c33" />
 
 
 ##### 2b. Paste this link
@@ -49,7 +50,8 @@ Copy and paste the following line to the **Additional Boards Manager URLs** fiel
 https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 ```
 
-![](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2021/05/ESP32-Preferences-Arduino-2.png?w=764&quality=100&strip=all&ssl=1)
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/7b0de0ab-c35f-450b-a730-538a65050533" />
+
 
 _Note:_ if you already have the ESP8266 boards URL, you can separate the URLs with a comma, as follows:
 
@@ -60,22 +62,23 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json, https://raw.git
 
 ##### 2c. Open the Boards Manager
 
-Go to `Tools > Board > Boards Manager...`. Or you can simply click the Boards Manager icon in the left-side corner.
+On the left side, click the Boards Manager icon. (Or you can go to `Tools > Board > Boards Manager...`)
 
-![](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2021/05/Arduino-2-0-Boards-Manager.png?w=720&quality=100&strip=all&ssl=1)
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/6f3b78eb-e0fe-41ea-aea8-2cff0446a643" />
 
 
 ##### 2d. Search ESP32, Install
 
-Type "ESP32" in the search field. Locate **esp32 by Espressif Systems**. Click Install.
+Type "ESP32" in the search field. Locate **esp32** by Espressif Systems. Click Install. (This screenshot has a "Remove" button because I already installed it.)
 
-![](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2021/05/ESP32-installed-successfully-arduino-2.png?w=768&quality=100&strip=all&ssl=1)
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/d3e26d37-6080-461e-986d-74ae9537f3d1" />
 
+You now have the ESP32 board added!
 
 
 ## 3. Install LED and Time libraries from the Arduino libraries manager
 
-The rainbow clock code uses two libraries to run:
+The rainbow clock code uses two libraries:
 - [FastLED](https://github.com/FastLED/FastLED): For controlling addressable LEDs.
 - [ESP32Time](https://github.com/fbiego/ESP32Time): For setting and retrieving internal RTC (Real Time Clock) time on ESP32 boards.
 
@@ -84,19 +87,19 @@ Conveniently, you can install these libraries using the Arduino IDE!
 
 ##### 3a. Open Arduino library manager
 
-In the Arduino IDE go to `Tools > Manage Libraries`.
+On the left side, click the Library Manager icon. (Or you can go to `Tools > Manage Libraries`.)
 
-<!-- TODO <img width="800" alt="image" src=""> -->
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/b8bac71e-c2ef-4a6b-852c-cd85fbff795f">
 
 
 ##### 3b. Search for "FastLED". Find **FastLED** by **Daniel Garcia**. Click Install.
 
-<!-- TODO <img width="800" alt="image" src=""> -->
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/7c50716f-920f-4a5a-8a66-96f7aef2fe09" />
 
 
 ##### 3c. Search for "ESP32Time". Find **ESP32Time** by **fbiego**. Click Install.
 
-<!-- TODO <img width="800" alt="image" src=""> -->
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/6e66f5dc-8486-4bd1-b3ee-24de2f60b025" />
 
 
 ## 4. Test uploading code to the Rainbow Clock
@@ -108,7 +111,7 @@ To make sure you have everything set up correctly, we'll upload some test code t
 
 ##### 4a. Paste this test code
 
-In the Arduino IDE, in a new file, and paste the following. (Replace the pre-filled code in the new file.)
+In the main text area, delete all the pre-filled code, and paste the following.
 
 ```cpp
 void setup() {
@@ -125,21 +128,24 @@ void loop() {
 
 ##### 4b. Select your board
 
-Make sure your Rainbow Clock is plugged into your computer. On the top drop-down menu, select the “unknown” board. A new window, as shown below, will open.
+Make sure your Rainbow Clock is plugged into your computer. On the top drop-down menu, click the "Select Board" dropdown. Click **Select other board and port...**
 
-![](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2021/05/ESP32-select-board-Arduino-2.png?w=539&quality=100&strip=all&ssl=1)
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/2f86e6e7-ede7-49d7-a85c-31b27404d2dd" />
 
-Under "BOARDS" on the left, type "ESP32 Dev Module" to filter, and then select **ESP32 Dev Module**. 
+A new window will open:
 
-Under "PORTS" on the right, select your board. It may have a different name other than `COM`, like `/dev/cu.SLAB_USBtoUART`, or `/dev/cu.usbserial-0001`.
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/b077cc79-8c20-469a-ae4f-a6baf0809225" />
+
+Under "BOARDS" on the left, type "esp32 dev module" to filter, and then select **ESP32 Dev Module**. 
+
+Under "PORTS" on the right, select your board. It may have a different name other than `COM`, like `/dev/cu.SLAB_USBtoUART`, or `/dev/cu.usbserial-0001`. If you're not sure which one to select, unplug the Rainbow Clock from your computer, then plug it back in, and see which option appears.
 
 Click "OK" to confim.
 
 
 ##### 4d. Click the upload button
 
-<!-- TODO screenshot -->
-<img width="800" alt="image" src="">
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/43ee94f6-4541-4d3c-a3be-ba65c9c88634)" />
 
 At this step, your computer might prompt you to download and install python3. You'll need to allow it, as python is needed to upload to ESP32 boards. If you're getting stuck on this step, [this guide](https://exploreembedded.com/wiki/Arduino_Setup_for_ESP32) has more detailed steps regarding python.
 
@@ -148,11 +154,13 @@ At this step, your computer might prompt you to download and install python3. Yo
 
 Verify that the code is running on the Rainbow Clock's ESP32 by opening the Serial Monitor. `Tools > Serial Monitor`
 
-Make sure you select "9600 baud" on the bottom right of the serial monitor. (9600 should be the default.)
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/b01e5c70-4cde-415b-9662-1adaf94c6f6b">
 
-<!-- TODO screenshot -->
-<img width="800" alt="image" src="">
+(If you see text but it's random characters/jargon, make sure you select "9600 baud" on the bottom right of the serial monitor. 9600 should be the default.)
 
-If you see "hello world!" printing every 1 second in your Serial monitor, it's working! You did it! :) Now that you know how to upload code to the Rainbow Clock, you can start writing your own LED code!
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/98d3fda3-882f-44ce-8f07-2db8e30cea43" />
+
+
+If you see "hello world!" printing every 1 second in your Serial monitor, it's working! YOU DID IT! :) Now that you know how to upload code to the Rainbow Clock, you can start writing your own LED code!
 
 In the next section, you'll learn how to write your own LED code!
