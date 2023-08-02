@@ -136,7 +136,7 @@ for (int x = 0; x < WIDTH; x++) {
 CHSV(hue, saturation, value)
 ```
 
-`hue`, `saturation`, and `value` are all values between 0-255, but an HSL color usually expresses saturation and value as a percentage 0-100. The following code sets all LEDs to the HSL color `(212, 92%, 45%)`. It converts `92%` and `45%` to values in the 0-255 range, eg. `92 * 255 / 100`
+`hue`, `saturation`, and `value` are all values between 0-255, but an HSL color usually expresses saturation and value as a percentage 0-100. The following code sets all LEDs to the HSL color `(212, 92%, 45%)`. It converts `92%` and `45%` to values in the 0-255 range, eg. `92 * 255 / 100` ([a purple-ish pink color](https://colorpicker.me/#dc09dc))
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
