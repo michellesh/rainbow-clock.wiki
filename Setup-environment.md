@@ -1,4 +1,4 @@
-In order to upload code to the Rainbow Clock, you'll need to set up your computer.
+In order to upload code to the Rainbow Clock, you'll need to install some software. This software will allow you to upload code to the Rainbow Clock.
 
 **You'll need to complete all 4 steps below:**
 
