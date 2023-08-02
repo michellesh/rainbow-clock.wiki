@@ -1,4 +1,4 @@
-In order to upload code to the Rainbow Clock, you'll need to install some software. This software will allow you to upload code to the Rainbow Clock.
+In order to upload your own LED code to the Rainbow Clock, you'll need to install some software. This page will walk you through installing the software needed.
 
 **You'll need to complete all 4 steps below:**
 
