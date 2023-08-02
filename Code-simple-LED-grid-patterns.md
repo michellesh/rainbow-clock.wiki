@@ -32,13 +32,15 @@ This page will walk you through how to code some basic LED patterns, starting wi
 
 ## Starter code
 
-Download this zip which contains two files: [rainbow-clock/examples/rainbow-clock-starter-code.zip](https://github.com/michellesh/rainbow-clock/blob/main/examples/rainbow-clock-starter-code.zip). Once unzipped, open the folder. There should be two files in the folder: `LEDGrid.h` and `rainbow-clock-starter-code.ino`. Open the file "rainbow-clock-starter-code.ino" in the Arduino IDE. 
+To get the starter code, go to: [rainbow-clock/examples/rainbow-clock-starter-code.zip](https://github.com/michellesh/rainbow-clock/blob/main/examples/rainbow-clock-starter-code.zip) and click the download icon on the far right:
 
 <img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/ee51a9f9-e260-438c-88fa-2b0d61951a46" />
 
-_**The rest of the examples on this page will assume that all of this surrounding starter code is present. Paste code from the examples below directly into the Arduino IDE editor where the comment `// ... code here ...` is highlighted in the screenshot below.**_
+This will download a zip which contains two files. Once unzipped, open the folder. There should be two files in the folder: `LEDGrid.h` and `rainbow-clock-starter-code.ino`. Open the `.ino` file in the Arduino IDE.
 
 <img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/3f7f8d7a-fa06-4b15-8e90-58ca286275eb" />
+
+_**The rest of the examples on this page will assume that all of this surrounding starter code is present. Paste code from the examples below directly into the Arduino IDE editor where the comment `// ... code here ...` is highlighted in the above screenshot.**_
 
 (You don't have to understand all this code to start coding some LED patterns!)
 
