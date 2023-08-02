@@ -163,4 +163,4 @@ Verify that the code is running on the Rainbow Clock's ESP32 by opening the Seri
 
 If you see "hello world!" printing every 1 second in your Serial monitor, it's working! YOU DID IT! :) Now that you know how to upload code to the Rainbow Clock, you can start writing your own LED code!
 
-In the next section, you'll learn how to write your own LED code!
+In the next section, you'll learn how to write your own LED code! [Go to next section](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns)
