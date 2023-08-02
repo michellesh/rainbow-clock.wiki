@@ -23,11 +23,12 @@ This page will walk you through how to code some basic LED patterns, starting wi
 
 ## Prerequisites
 
-- Setup environment steps completed (you can upload code to an ESP32)
+- [Setup environment](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment) steps completed (ie. you can successfully upload code to an ESP32)
   - Arduino IDE installed
+  - ESP32 board added to Arduino IDE
   - FastLED library installed
-  - ESP32 board installed
 - Starter code (see next section)
+
 
 ## Starter code
 
