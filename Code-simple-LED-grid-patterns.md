@@ -76,7 +76,7 @@ Paste the above code into the Arduino IDE editor where you see the comment `// .
 
 This code sets a single pixel at the (x, y) coordinate (0, 0) to Red. `CRGB::Red` is one of many pre-defined colors in the FastLED library. [See the full list of FastLED predefined colors.](http://fastled.io/docs/struct_c_r_g_b.html)
 
-_NOTE_ If the pixel that turned on is not at the bottom left, you probably need to change the `START_PIXEL` variable towards the top of the file. See [LED grid layout](https://github.com/michellesh/rainbow-clock/wiki/LED-grid-layout) for more details.
+_NOTE_ If the pixel that turned on is not at the bottom left, you probably need to change the `START_PIXEL` variable towards the top of the file. (See [LED grid layout](https://github.com/michellesh/rainbow-clock/wiki/LED-grid-layout) for more details.)
 ```cpp
 #define START_PIXEL LEDGrid::TOP_LEFT // change to LEDGrid::BOTTOM_LEFT, or vice versa
 ```
