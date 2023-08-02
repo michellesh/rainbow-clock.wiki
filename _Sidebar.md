@@ -8,7 +8,6 @@
 ### [**Clock code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Clock-code-breakdown)
 
 - [Basic code structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure)
-- [Libraries](https://github.com/michellesh/rainbow-clock/wiki/Libraries)
 - [How the LED code works (FastLED)](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED))
 - [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC))
 - [How the button code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works)
@@ -17,11 +16,9 @@
 
 ### [**Write your own LED code**](https://github.com/michellesh/rainbow-clock/wiki/Write-your-own-LED-code)
 
-1. [Setup the Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/Setup-the-Arduino-IDE)
-2. [Install the libraries](https://github.com/michellesh/rainbow-clock/wiki/Libraries#how-to-install-libraries-from-the-arduino-libraries-manager)
-3. [Upload code to the ESP32 board](https://github.com/michellesh/rainbow-clock/wiki/Upload-code-to-the-ESP32-board)
-4. [Code simple LED grid patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns)
-5. [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-re%E2%80%90upload-the-original-clock-code)
+1. [Setup environment](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment)
+2. [Code simple LED grid patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns)
+3. [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-re%E2%80%90upload-the-original-clock-code)
 
 [Other resources](https://github.com/michellesh/rainbow-clock/wiki/Other-resources)
 
