@@ -26,7 +26,7 @@ You now have the Arduino IDE installed!
 
 ## 2. Add the ESP32 board within the Arduino IDE
 
-Now that you have the Arduino IDE, you'll need to install the ESP32 board add-on within the IDE. (The IDE comes ready to upload code to Arduino boards, but the ESP32 boards are special and need to be added separately.)
+Now that you have the Arduino IDE, you'll need to install the ESP32 board add-on within the IDE. (An ESP32 is a microprocessor just like an Arduino. The IDE comes ready to upload code to Arduino boards, but the ESP32 boards are special and need to be added separately.)
 
 The steps and screenshots below are copied directly from this guide: [Installing ESP32 Board in Arduino IDE 2](https://randomnerdtutorials.com/installing-esp32-arduino-ide-2-0/) except below I took all my own screenshots.
 
@@ -160,7 +160,9 @@ Verify that the code is running on the Rainbow Clock's ESP32 by opening the Seri
 
 <img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/98d3fda3-882f-44ce-8f07-2db8e30cea43" />
 
+If you see "hello world!" printing every 1 second in your Serial monitor, it's working! YOU DID IT! :) It might not be obvious, but this "hello world" code is running on your Rainbow Clock's ESP32. 
 
-If you see "hello world!" printing every 1 second in your Serial monitor, it's working! YOU DID IT! :) Now that you know how to upload code to the Rainbow Clock, you can start writing your own LED code!
+Now that you know how to upload code to the Rainbow Clock, you can start writing your more fun LED code!
 
-In the next section, you'll learn how to write your own LED code! [Go to next section](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns)
+Go to the next section! [Code simple LED grid patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns)
+
