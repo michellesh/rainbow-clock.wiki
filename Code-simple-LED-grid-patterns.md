@@ -72,7 +72,7 @@ Assume this loop structure in all the following examples, unless otherwise speci
 ```cpp
 leds(0, 0) = CRGB::Red;
 ```
-Paste the above code into the Arduino IDE editor where you see the comment `// ... code here ...`. (It doesn't matter if the tabs/spacing is messed up, but if you want it to look pretty, you can press `ctrl-t` or `cmd-t` to auto-format.)
+Paste the above code into the Arduino IDE editor where you see the comment `// ... code here ...`. (It doesn't matter if the tabs/spacing is messed up, but if you want it to look pretty, you can press `ctrl-t` or `cmd-t` to auto-format.) Then click the upload icon!
 
 This code sets a single pixel at the (x, y) coordinate (0, 0) to Red. `CRGB::Red` is one of many pre-defined colors in the FastLED library. [See the full list of FastLED predefined colors.](http://fastled.io/docs/struct_c_r_g_b.html)
 
