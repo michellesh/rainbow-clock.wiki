@@ -2,10 +2,10 @@ In order to upload code to the Rainbow Clock, you'll need to set up your compute
 
 **You'll need to complete all 4 steps below:**
 
-1. [**Download and install the Arduino IDE**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#Download-and-install-the-Arduino-IDE)
-2. [**Add the ESP32 board within the Arduino IDE**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#)
-3. [**Install LED and Time libraries from the Arduino libraries manager**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#)
-4. [**Test uploading code to the Rainbow Clock**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#)
+1. [**Download and install the Arduino IDE**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#1-download-and-install-the-arduino-ide)
+2. [**Add the ESP32 board within the Arduino IDE**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#2-add-the-esp32-board-within-the-arduino-ide)
+3. [**Install LED and Time libraries from the Arduino libraries manager**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#3-install-led-and-time-libraries-from-the-arduino-libraries-manager)
+4. [**Test uploading code to the Rainbow Clock**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment#3-install-led-and-time-libraries-from-the-arduino-libraries-manager)
 
 
 ## 1. Download and install the Arduino IDE
