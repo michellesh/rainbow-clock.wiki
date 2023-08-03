@@ -20,7 +20,7 @@ This page will walk you through how to code some basic LED patterns, starting wi
     - [`beatsin8()` function](#beatsin8-function)
     - [8-bit integers](#8-bit-integers)
 - [What's next](#whats-next)
-- [Troubleshooting & FAQ](#troubleshooting-&-faq)
+- [Troubleshooting & FAQ](#troubleshooting--faq)
 - [How to re-upload the original clock code](#how-to-re-upload-the-original-clock-code)
 
 ## Prerequisites
