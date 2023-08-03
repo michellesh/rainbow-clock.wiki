@@ -1,7 +1,7 @@
 This page will walk you through how to code some basic LED patterns, starting with turning on a single LED. Each pattern adds a layer of complexity onto the last, while calling out essential utility functions like `map()` and `delay()`.
 
 
-- [Prerequisites](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#prerequisites)
+- [Prerequisites](#prerequisites)
 - [Starter code](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#starter-code)
   - [Loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure)
 - [Static patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#static-patterns)
