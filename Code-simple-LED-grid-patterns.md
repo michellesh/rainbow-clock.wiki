@@ -280,7 +280,7 @@ I believe the best way to learn programming is to try changing the code, running
 
 ## Troubleshooting
 
-I've compiled a few issues on the [Troubleshooting](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting) page, and I'll add to that page over time as I collect feedback about issues users run into!
+I've compiled a few issues on the [Troubleshooting & FAQ](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting-&-FAQ) page, and I'll add to that page over time as I collect feedback about issues users run into!
 
 
 ## How to re-upload the original clock code
