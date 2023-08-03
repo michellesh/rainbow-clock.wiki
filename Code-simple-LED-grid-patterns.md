@@ -271,7 +271,7 @@ Let's talk about why this `sinBeat + hue` part works.
 
 ## What's next
 
-I believe the best way to learn programming is to try changing the code, running it, and seeing what happens. Get curious about what would happen if you change this variable to that, move this line of code there, etc. And see what happens! Sometimes it looks terrible! Sometimes it turns out different than expected, and sometimes that even leads to a new idea. :) What designs can you create? Can you turn on all 4 corners? Or the center-most LEDs? What colors did you make up? What’s the RGB code for your favorite color? Can you make some animations?
+I believe the best way to learn programming is to try changing the code, running it, and seeing what happens. Get curious about what would happen if you change this variable to that, move this line of code there, etc. And see what happens! Sometimes it looks terrible! Sometimes it turns out different than expected, and sometimes that even leads to a new idea. :) What designs can you create? What colors did you make up? What’s the RGB code for your favorite color? Can you make some animations?
 
 I would LOVE to see your creations. Post them on Instagram and tag @mickymakes.art!
 
