@@ -20,7 +20,7 @@ This page will walk you through how to code some basic LED patterns, starting wi
     - [`beatsin8()` function](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#beatsin8-function)
     - [8-bit integers](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#8-bit-integers)
 - [What's next](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#whats-next)
-- [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#)
+- [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#how-to-re-upload-the-original-clock-code)
 
 ## Prerequisites
 
