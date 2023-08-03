@@ -82,6 +82,17 @@ _NOTE_ If the pixel that turned on is not at the bottom left, you probably need 
 ```
 
 
+### Challenge!
+
+<img width="500" alt="challenge" src="https://github.com/michellesh/rainbow-clock/assets/1425027/6806e464-e75b-4a35-a5d2-5f2f0aa61a4d" />
+
+```cpp
+???
+```
+
+Now you know how to turn on a single LED at an (x, y) coordinate. Can you make the pattern in the image above? Solution [here]().
+
+
 ### Turn on a row of LEDs
 
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/cf245922-ac62-4168-9979-f20426238309" />
