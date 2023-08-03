@@ -2,25 +2,26 @@ This page will walk you through how to code some basic LED patterns, starting wi
 
 
 - [Prerequisites](#prerequisites)
-- [Starter code](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#starter-code)
-  - [Loop structure](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#loop-structure)
-- [Static patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#static-patterns)
-  - [Turn on one LED](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-one-led)
-  - [Turn on a row of LEDs](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-a-row-of-leds)
-  - [Turn on every LED](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#turn-on-every-led)
-  - [Make up your own colors](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-up-your-own-colors)
-    - [RGB](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#rgb)
-    - [HSV](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#hsv)
-  - [Make a horizontal rainbow gradient](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-horizontal-rainbow-gradient)
-    - [`map()` function](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#map-function)
-- [Dynamic patterns](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#dynamic-patterns)
-  - [Make one LED blink](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-one-led-blink)
-    - [`delay()` function](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#delay-function)
-  - [Make a scrolling rainbow](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#make-a-scrolling-rainbow)
-    - [`beatsin8()` function](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#beatsin8-function)
-    - [8-bit integers](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#8-bit-integers)
-- [What's next](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#whats-next)
-- [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/Code-simple-LED-grid-patterns#how-to-re-upload-the-original-clock-code)
+- [Starter code](#starter-code)
+  - [Loop structure](#loop-structure)
+- [Static patterns](#static-patterns)
+  - [Turn on one LED](#turn-on-one-led)
+  - [Turn on a row of LEDs](#turn-on-a-row-of-leds)
+  - [Turn on every LED](#turn-on-every-led)
+  - [Make up your own colors](#make-up-your-own-colors)
+    - [RGB](#rgb)
+    - [HSV](#hsv)
+  - [Make a horizontal rainbow gradient](#make-a-horizontal-rainbow-gradient)
+    - [`map()` function](#map-function)
+- [Dynamic patterns](#dynamic-patterns)
+  - [Make one LED blink](#make-one-led-blink)
+    - [`delay()` function](#delay-function)
+  - [Make a scrolling rainbow](#make-a-scrolling-rainbow)
+    - [`beatsin8()` function](#beatsin8-function)
+    - [8-bit integers](#8-bit-integers)
+- [What's next](#whats-next)
+- [Troubleshooting](#troubleshooting)
+- [How to re-upload the original clock code](#how-to-re-upload-the-original-clock-code)
 
 ## Prerequisites
 
@@ -275,6 +276,11 @@ Let's talk about why this `sinBeat + hue` part works.
 I believe the best way to learn programming is to try changing the code, running it, and seeing what happens. Get curious about what would happen if you change this variable to that, move this line of code there, etc. And see what happens! Sometimes it looks terrible! Sometimes it turns out different than expected, and sometimes that even leads to a new idea. :) What designs can you create? What colors did you make up? What’s the RGB code for your favorite color? Can you make some animations?
 
 **I would LOVE to see your creations. Post them on Instagram and tag @mickymakes.art!**
+
+
+## Troubleshooting
+
+I've compiled a few issues on the [Troubleshooting](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting) page, and I'll add to that page over time as I collect feedback about issues users run into!
 
 
 ## How to re-upload the original clock code
