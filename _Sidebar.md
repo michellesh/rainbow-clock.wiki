@@ -22,4 +22,4 @@
 
 [Other resources](https://github.com/michellesh/rainbow-clock/wiki/Other-resources)
 
-[Troubleshooting](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting)
+[Troubleshooting & FAQ](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting-&-FAQ)
