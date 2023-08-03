@@ -1,6 +1,6 @@
-- [Googling for specific problems]()
+- [Googling for specific problems](#googling-for-specific-problems)
 - [Code wont upload](#code-wont-upload)
-- [ESP32 not showing up in Port menu in Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting#esp32-not-showing-up-in-port-menu-in-arduino-ide)
+- [ESP32 not showing up in Port menu in Arduino IDE](#esp32-not-showing-up-in-port-menu-in-arduino-ide)
 - [Pixels are flipped upside down or backwards](#pixels-are-flipped-upside-down-or-backwards)
 
 
