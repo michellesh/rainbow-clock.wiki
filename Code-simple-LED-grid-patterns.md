@@ -20,7 +20,7 @@ This page will walk you through how to code some basic LED patterns, starting wi
     - [`beatsin8()` function](#beatsin8-function)
     - [8-bit integers](#8-bit-integers)
 - [What's next](#whats-next)
-- [Troubleshooting](#troubleshooting)
+- [Troubleshooting & FAQ](#troubleshooting)
 - [How to re-upload the original clock code](#how-to-re-upload-the-original-clock-code)
 
 ## Prerequisites
@@ -278,7 +278,7 @@ I believe the best way to learn programming is to try changing the code, running
 **I would LOVE to see your creations. Post them on Instagram and tag @mickymakes.art!**
 
 
-## Troubleshooting
+## Troubleshooting & FAQ
 
 I've compiled a few issues on the [Troubleshooting & FAQ](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting-&-FAQ) page, and I'll add to that page over time as I collect feedback about issues users run into!
 
