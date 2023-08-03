@@ -114,6 +114,8 @@ This one still loops through every value of x, and for each value of x, loop thr
 
 In addition to predefined colors like `CRGB::Red`, FastLED also allows you to set colors using two color models: RGB, and HSV (aka HSL). You can define these with the respective functions `CRGB()` ([CRGB documentation](http://fastled.io/docs/struct_c_r_g_b.html)) and `CHSV()` ([CHSV documentation](http://fastled.io/docs/struct_c_h_s_v.html)).
 
+[colorpicker.me](https://colorpicker.me) is a useful and fun tool for understanding how colors are defined and for discovering new colors! Also keep in mind that not all colors map perfectly to LEDs. For instance you might find a nice light purple on colorpicker.me, try to send its RGB values to the LEDs, and get a boring dim white-ish color.
+
 #### RGB
 
 ```cpp
@@ -136,12 +138,12 @@ for (int x = 0; x < WIDTH; x++) {
 CHSV(hue, saturation, value)
 ```
 
-`hue`, `saturation`, and `value` are all values between 0-255, but an HSL color usually expresses saturation and value as a percentage 0-100. The following code sets all LEDs to the HSL color `(212, 92%, 45%)`. It converts `92%` and `45%` to values in the 0-255 range, eg. `92 * 255 / 100` ([a purple-ish pink color](https://colorpicker.me/#dc09dc))
+`hue`, `saturation`, and `value` are all values between 0-255 in FastLED, but a typical HSV color has different ranges. Hue is usually a value 0-360 (as in 360 degrees on a color wheel), and saturation and value are usually a percentage 0-100. To get the same blue color we got above as an RGB, we take the hue from [colorpicker.me](https://colorpicker.me/#0969da), which is 212 and we convert it from the 0-360 range to the 0-255 range: `212 * 255 / 360`. Similarly we take the saturation and value `92%` and `85%` and convert them to the 0-255 range: `92 * 255 / 100` and `85 * 255 / 100`.
 
 ```cpp
 for (int x = 0; x < WIDTH; x++) {
   for (int y = 0; y < HEIGHT; y++) {
-    leds(x, y) = CHSV(212, 92 * 255 / 100, 45 * 255 / 100);
+    leds(x, y) = CHSV(212 * 255 / 360, 92 * 255 / 100, 85 * 255 / 100);
   }
 }
 ```
@@ -170,7 +172,7 @@ This one sets each pixel to a custom `CHSV` color instead of a pre-defined color
 map(value, fromLow, fromHigh, toLow, toHigh)
 ```
 
-The Arduino `map()` function is a handy [built-in Arduino function](https://www.arduino.cc/reference/en/language/functions/math/map/) that lets you convert a number in a range to a different range.
+The Arduino `map()` function is a handy [built-in Arduino function](https://www.arduino.cc/reference/en/language/functions/math/map/) that lets you convert a value **from** a starting range **to** a destination range.
 
 ```cpp
 int hue = map(x, 0, WIDTH, 0, 255);
@@ -186,22 +188,17 @@ Here, we're mapping the `x` value from it's range 0-`WIDTH` (which is 16) to the
 <img width="500" alt="row-of-pixels" src="https://github.com/michellesh/rainbow-clock/assets/1425027/235bfde5-0a9b-436b-b5d2-b318376464c2" />
 
 ```cpp
-void loop() {
-  FastLED.clear();          // Turn all LEDs black
+leds(0, 0) = CRGB::Red;   // Set the pixel to Red
+FastLED.show();           // Tell FastLED to show your data
+delay(1000);              // Wait 1 second (1000 milliseconds)
 
-  leds(0, 0) = CRGB::Red;   // Set the pixel to Red
-  FastLED.show();           // Tell FastLED to show your data
-  delay(1000);              // Wait 1 second (1000 milliseconds)
-
-  leds(0, 0) = CRGB::Black; // Turn the pixel off
-  FastLED.show();           // Tell FastLED to show your data
-  delay(1000);              // Wait 1 second (1000 milliseconds)
-}
+leds(0, 0) = CRGB::Black; // Turn the pixel off
+FastLED.show();           // Tell FastLED to show your data
+delay(1000);              // Wait 1 second (1000 milliseconds)
 ```
-_NOTE_ This is the only example that shows the entire `loop()` function. It calls `FastLED.show()` multiple times, so it departs from the loop structure of `FastLED.clear()` -> (code) -> `FastLED.show()` used everywhere else in this file.
+_NOTE_ The loop structure already calls `FastLED.show()`, but it's okay to call it multiple times. In this example, you don't need to call it again after the last `delay(1000);`, but it doesn't hurt, and it's easier to keep the same loop structure in place.
 
 This code sets a single pixel to Red, tells FastLED to show that pixel, then uses the `delay()` function to pause for one second, then turns that LED to Black (off), show, pause.
-
 
 #### `delay()` function
 
