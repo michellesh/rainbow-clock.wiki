@@ -90,7 +90,7 @@ _NOTE_ If the pixel that turned on is not at the bottom left, you probably need 
 ???
 ```
 
-Now you know how to turn on a single LED at an (x, y) coordinate. Can you make the pattern in the image above? Solution [here]().
+Now you know how to turn on a single LED at an (x, y) coordinate. Can you make the pattern in the image above? Solution [here](https://github.com/michellesh/rainbow-clock/blob/main/examples/challenge-solution.ino).
 
 
 ### Turn on a row of LEDs
@@ -158,6 +158,8 @@ for (int x = 0; x < WIDTH; x++) {
   }
 }
 ```
+
+(Note that these RGB and HSV blues might be slightly different. The RGB <> HSV conversion is not always perfect.)
 
 
 ### Make a horizontal rainbow gradient
