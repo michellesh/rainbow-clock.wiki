@@ -7,7 +7,7 @@
 
 [**FAQ**](#faq)
 
-- [What programming language is this?](#what-programming-language-is-this)
+- [What programming language does Arduino use?](#what-programming-language-does-arduiuno-use)
 
 
 ## Troubleshooting
