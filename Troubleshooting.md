@@ -1,6 +1,12 @@
+- [Googling for specific problems]()
 - [Code wont upload](#code-wont-upload)
 - [ESP32 not showing up in Port menu in Arduino IDE](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting#esp32-not-showing-up-in-port-menu-in-arduino-ide)
 - [Pixels are flipped upside down or backwards](#pixels-are-flipped-upside-down-or-backwards)
+
+
+### Googling for specific problems
+
+There are tons of articles, forum posts, and videos out there about Arduino code and ESP32s. If you're running into a code problem try searching for the problem or error you're getting with the word "Arduino". (Even though we're uploading code to an ESP32, we're still writing in the "Arduino" programming language.)
 
 
 ### Code wont upload
