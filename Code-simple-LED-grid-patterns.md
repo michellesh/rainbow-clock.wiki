@@ -161,7 +161,7 @@ for (int x = 0; x < WIDTH; x++) {
 }
 ```
 
-(Note that these RGB and HSV blues might be slightly different. The RGB <> HSV conversion is not always perfect.)
+(Note that these RGB and HSV blues might be slightly different. The RGB <> HSV conversion is not perfect. You can see this for yourself if you try increasing or decreasing the "G" or "B" values by one, sometimes the HSV stays the same. So there could be multiple RGBs for a single HSV.)
 
 
 ### Make a horizontal rainbow gradient
