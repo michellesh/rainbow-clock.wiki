@@ -34,6 +34,6 @@ This section explains the code that runs and displays a clock on the Rainbow Clo
 - [How the EEPROM code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-EEPROM-code-works)
 
 
-[Other resources](https://github.com/michellesh/rainbow-clock/wiki/Other-resources)
+#### [Other resources](https://github.com/michellesh/rainbow-clock/wiki/Other-resources)
 
-[Troubleshooting & FAQ](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting-&-FAQ)
+#### [Troubleshooting & FAQ](https://github.com/michellesh/rainbow-clock/wiki/Troubleshooting-&-FAQ)
