@@ -1,6 +1,6 @@
 ### [**Start Here**](https://github.com/michellesh/rainbow-clock/wiki)  
 
-### About the Rainbow CClock
+### About the Rainbow Clock
 
 - [Hardware breakdown](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown)  
   - [Wiring diagram](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown#wiring-diagram)  
