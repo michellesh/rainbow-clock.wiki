@@ -4,7 +4,7 @@ Welcome to the Rainbow Clock wiki!
 
 The Rainbow Clock is a simple grid of LEDs that displays the time in a rainbow gradient. It was designed to facilitate learning LED programming, so that someone can just plug the Rainbow Clock into their computer, scan the QR code on the back, and follow this guide to start lighting up LEDs in different colors and patterns on the 5x16 grid.
 
-### [**About the Rainbow Clock**](https://github.com/michellesh/rainbow-clock/wiki/About-the-Rainbow-Clock)
+## [**About the Rainbow Clock**](https://github.com/michellesh/rainbow-clock/wiki/About-the-Rainbow-Clock)
 
 This section contains information about the Rainbow Clock including user instructions and hardware and wiring explanations.
 
@@ -14,7 +14,7 @@ This section contains information about the Rainbow Clock including user instruc
 - [LED grid layout](https://github.com/michellesh/rainbow-clock/wiki/LED-grid-layout)
 
 
-### [**Write your own LED code**](https://github.com/michellesh/rainbow-clock/wiki/Write-your-own-LED-code)
+## [**Write your own LED code**](https://github.com/michellesh/rainbow-clock/wiki/Write-your-own-LED-code)
 
 This section explains how to setup your computer to upload code to your Rainbow Clock, and how to code some simple LED grid patterns.
 
@@ -23,7 +23,7 @@ This section explains how to setup your computer to upload code to your Rainbow 
 3. [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-re%E2%80%90upload-the-original-clock-code)
 
 
-### [**Clock code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Clock-code-breakdown)
+## [**Clock code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Clock-code-breakdown)
 
 This section explains the code that runs and displays a clock on the Rainbow Clock.
 
