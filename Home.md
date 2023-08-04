@@ -19,7 +19,7 @@ The Rainbow Clock is a simple grid of LEDs that displays the time in a rainbow g
 3. [How to re-upload the original clock code](https://github.com/michellesh/rainbow-clock/wiki/How-to-re%E2%80%90upload-the-original-clock-code)
 
 
-### [**Clock code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Clock-code-breakdown)
+### [**Clock code breakdown**](https://github.com/michellesh/rainbow-clock/wiki/Clock-code-breakdown) - This section explains the code that runs and displays a clock on the Rainbow Clock
 
 - [Basic code structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure)
 - [How the LED code works (FastLED)](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED))
