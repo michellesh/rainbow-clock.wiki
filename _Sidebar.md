@@ -1,6 +1,6 @@
 ### [**Start Here**](https://github.com/michellesh/rainbow-clock/wiki)  
 
-### About the Rainbow Clock
+### [**About the Rainbow Clock**](https://github.com/michellesh/rainbow-clock/wiki/About-the-Rainbow-Clock)
 
 - [How to set the time](https://github.com/michellesh/rainbow-clock/wiki/How-to-set-the-time)
 - [Hardware breakdown](https://github.com/michellesh/rainbow-clock/wiki/Hardware-breakdown)  
