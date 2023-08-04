@@ -1,4 +1,4 @@
-Here's an outline of guides you can follow to upload your own LED code to the rainbow clock.
+This section explains how to setup your computer to upload code to your Rainbow Clock, and how to code some simple LED grid patterns.
 
 1. [**Setup environment**](https://github.com/michellesh/rainbow-clock/wiki/Setup-environment)
     In order to upload your own LED code to the Rainbow Clock, you'll need to install some software. This page will walk you through installing the software needed.
