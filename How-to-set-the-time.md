@@ -6,6 +6,8 @@ There is a button on the back of the clock.
 
 **Long press** the button for 2 seconds to move to the next digit. (The minutes digits are set separately.)
 
+**Click** the button to change the digit.
+
 Repeat for the last digit.
 
 Hold the button again to return to the regular clock mode.
