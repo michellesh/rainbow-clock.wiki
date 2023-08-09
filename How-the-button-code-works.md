@@ -13,6 +13,7 @@ Include the Button.h class file in this repository.
 ```cpp
 #include "Button.h"
 ```
+*Note:* `.ino` files don't need to be included. All `.ino` files are automatically concatenated together into one big file when you compile.
 
 Define the pin number the button is soldered to on the ESP32.
 

@@ -2,11 +2,11 @@ This page will walk through all the parts of the code that have to do with LEDs.
 
 - [LED code in rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#led-code-in-rainbow-clockino)
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino)
-  - [`setClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setclockleds): Check if each of the 4 clock digits is flashed on, if so call `setDigitLEDs`.
-  - [`setDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setdigitleds): Set the 3x5 pixels of one digit to on.
+  - [`showClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#showclockleds): Check if each of the 4 clock digits is flashed on, if so call `showDigitLEDs`.
+  - [`showDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#showdigitleds): Set the 3x5 pixels of one digit to on.
   - [Digit.h](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#digith)
   - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#getcolor): Map the current column to a color of the rainbow.
-  - [`setColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#setcolonleds): If the colon is flashed on, set those 2 LEDs to white.
+  - [`showColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#showcolonleds): If the colon is flashed on, set those 2 LEDs to white.
 - [LEDGrid.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledgridh-class)
 
 
@@ -20,6 +20,7 @@ Include libraries and other files in this repository.
 #include "Digit.h" // Pixel arrangements for the numbers 0-9
 #include "LEDGrid.h"
 ```
+*Note:* `.ino` files don't need to be included. All `.ino` files are automatically concatenated together into one big file when you compile.
 
 Define a bunch of variables.
 
@@ -48,7 +49,7 @@ void setup() {
 }
 ```
 
-In the main loop function, which runs over and over again forever, set all LEDs to black to start with a clean slate, then call to `setClockLEDs` to figure out which pixels to turn on to display the clock, then tell FastLED to show those pixels. 
+In the main loop function, which runs over and over again forever, set all LEDs to black to start with a clean slate, then call to `showClockLEDs` to figure out which pixels to turn on to display the clock, then tell FastLED to show those pixels. 
 
 ```cpp
 void loop() {
@@ -56,7 +57,7 @@ void loop() {
   FastLED.clear();
 
   // Set the LED pixels to rainbow colored digits
-  setClockLEDs();
+  showClockLEDs();
 
   // Tell the FastLED library to show your data
   FastLED.show();
@@ -65,47 +66,47 @@ void loop() {
 
 ## [leds.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/leds.ino)
 
-### `setClockLEDs`
+### `showClockLEDs`
 
-At this point, we have the four digits of the clock determined as `c.hourDigit`, `c.hourDigit2`, `c.minuteDigit`, and `c.minuteDigit2`. This function goes through each of the four digits, checks if the digit is hidden (a digit is hidden sometimes when it is flashing in edit mode), and if it's not hidden, calls the next function `setDigitLEDs` which figures out which pixels to turn on to display the digit.
+At this point, we have the four digits of the clock determined as `c.hourDigit`, `c.hourDigit2`, `c.minuteDigit`, and `c.minuteDigit2`. The way those variables are set is covered in [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)). This function `showClockLEDs()`, which is called in the main `loop()` function, goes through each of the four digits, checks if the digit is hidden (a digit is hidden sometimes when it is flashing in edit mode), and if it's not hidden, calls the next function `showDigitLEDs` which figures out which pixels to turn on to display the digit.
 
 ```cpp
-void setClockLEDs() {                                                                       
-  // Also hide the left hour digit if it's zero, ie. show 5:00 instead of 05:00             
+void showClockLEDs() {
+  // Also hide the left hour digit if it's zero, ie. show 5:00 instead of 05:00
   if (c.hourDigit1 != 0 && (c.mode != EDIT_HOUR || !c.hideDigit)) {
-    setDigitLEDs(c.hourDigit1, DIGIT_1_COLUMN);
+    showDigitLEDs(c.hourDigit1, DIGIT_1_COLUMN);
   }
   if (c.mode != EDIT_HOUR || !c.hideDigit) {
-    setDigitLEDs(c.hourDigit2, DIGIT_2_COLUMN);
+    showDigitLEDs(c.hourDigit2, DIGIT_2_COLUMN);
   }
   if (c.mode != EDIT_MINUTE_DIGIT_1 || !c.hideDigit) {
-    setDigitLEDs(c.minuteDigit1, DIGIT_3_COLUMN);
+    showDigitLEDs(c.minuteDigit1, DIGIT_3_COLUMN);
   }
   if (c.mode != EDIT_MINUTE_DIGIT_2 || !c.hideDigit) {
-    setDigitLEDs(c.minuteDigit2, DIGIT_4_COLUMN);
+    showDigitLEDs(c.minuteDigit2, DIGIT_4_COLUMN);
   }
-  setColonLEDs();
+  showColonLEDs();
 }
 ```
 
-### `setDigitLEDs`
+### `showDigitLEDs`
 
 Each digit takes up a 3x5 grid of pixels. These 3x5 grids are defined in [Digit.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Digit.h). This function goes through each pixel in a digit and assigns it to the main `leds` grid.
 
 ```cpp
-void setDigitLEDs(int digit, int startColumn) {
-  // Get a 3x5 mapping of which pixels to display for this digit                            
+void showDigitLEDs(int digit, int startColumn) {
+  // Get a 3x5 mapping of which pixels to display for this digit
   Digit d = digits[digit];
 
-  // Loop through this 3x5 array pixels and set the LEDs                                    
-  for (int x = 0; x < DIGIT_WIDTH; x++) {                                                   
-    for (int y = 0; y < DIGIT_HEIGHT; y++) {                                                
-      // The pixels array tells us to show this LED or set it to Black                      
+  // Loop through this 3x5 array pixels and set the LEDs
+  for (int x = 0; x < DIGIT_WIDTH; x++) {
+    for (int y = 0; y < DIGIT_HEIGHT; y++) {
+      // The pixels array tells us to show this LED or set it to Black
       if (d.showPixel(x, y)) {
-        leds(startColumn + x, y) = getColor(startColumn + x);                               
+        leds(startColumn + x, y) = getColor(startColumn + x);
       } else {
         leds(startColumn + x, y) = CRGB::Black;
-      }                                                                                     
+      }
     }
   }
 }
@@ -150,12 +151,12 @@ CHSV getColor(int column) {
 }
 ```
 
-### `setColonLEDs`
+### `showColonLEDs`
 
 If the colon is flashed on, set those 2 LEDs to white. In the main file, we defined the `COLON_COLUMN` to be column 8. This function sets the pixels in that column on rows `1` and `3`.
 
 ```cpp
-void setColonLEDs() {
+void showColonLEDs() {
   // If the colon is flashed on, set the 2 LEDs to white in the middle column,
   // rows 1 and 3
   if (!c.hideColon) {
@@ -198,8 +199,8 @@ public:
   }
 
   int xyCoordsToIndex(int x, int y) {
-    // convert a x, y coordinates (row and column) to an index on the
-    // one-dimensional array that snakes back and forth on the grid
+    // convert x, y coordinates to an index on the one-dimensional array
+    // that snakes back and forth on the grid
     switch (_startPixel) {
     case BOTTOM_LEFT:
       if (y % 2 == 0) {
