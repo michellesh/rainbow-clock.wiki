@@ -115,8 +115,11 @@ void showDigitLEDs(int digit, int startColumn) {
 
 ### Digit.h
 
-The `Digit` struct contains a two-dimensional array of `bools` called `pixels`. The function `showPixel` returns whether a pixel in the 3x5 digit grid should be turned on.
+Each digit is a two-dimensional array of `0`s and `1`s. This screenshot shows the `1`s highlighted. We can loop through these 2d arrays of "pixels" and check if the corresponding LED should be lit.
 
+![image](https://github.com/michellesh/rainbow-clock/assets/1425027/1a93f366-96e4-4c02-a34d-438e6d0b7f9c)
+
+We store this 2d array of `pixels` in the `Digit` struct.
 ```cpp
 struct Digit {
   bool pixels[DIGIT_HEIGHT][DIGIT_WIDTH];
@@ -125,20 +128,12 @@ struct Digit {
   }
 };
 ```
+The function `showPixel` returns whether a pixel in the 3x5 digit grid should be turned on. It swaps the `(x, y)` syntax to `[y][x]` because the pixel arrays are organized row-then-column. It also flips the `y` value because the pixels are stored top-to-bottom, and the clock pixels are rendered bottom-to-top.
 
-The global array `digits` containing all the `Digit` objects 0-9.
+Then we take all the `Digit` objects 0-9 and make a global array `digits`.
 
 ```cpp
 Digit digits[] = {zero, one, two, three, four, five, six, seven, eight, nine};
-```
-
-```cpp
-Digit six = { { {1,1,0},
-                {1,0,0},
-                {1,1,1},
-                {1,0,1},
-                {1,1,1} } };
-
 ```
 
 ### `getColor`
