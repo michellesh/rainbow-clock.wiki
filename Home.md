@@ -31,10 +31,9 @@ This section explains how to setup your computer to upload code to your Rainbow 
 This section explains the code that runs and displays a clock on the Rainbow Clock.
 
 - [Basic code structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure)
+- [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC))
 - [How the LED code works (FastLED)](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED))
 - [How the button code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works)
-- [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC))
-- [How the EEPROM code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-EEPROM-code-works)
 
 
 ### [Other resources](https://github.com/michellesh/rainbow-clock/wiki/Other-resources)
