@@ -1,5 +1,5 @@
-- [Basic code structure]()
-- [Rainbow Clock file structure]()
+- [Basic code structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure#basic-code-structure)
+- [Rainbow Clock file structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure#rainbow-clock-file-structure)
 
 ## Basic code structure
 
