@@ -1,6 +1,6 @@
 This page will walk through all the parts of the code that have to do with LEDs. The rest of the code related to the clock and button functionality will be skipped on this page but covered on the following pages.
 
-- [LED code in rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#led-code-in-rainbow-clockino)
+- [LED code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#led-code-structure)
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino)
   - [`showClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#showclockleds): Check if each of the 4 clock digits is flashed on, if so call `showDigitLEDs`.
   - [`showDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#showdigitleds): Set the 3x5 pixels of one digit to on.
@@ -10,10 +10,9 @@ This page will walk through all the parts of the code that have to do with LEDs.
 - [LEDGrid.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledgridh-class)
 
 
-## LED code in [rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/rainbow-clock.ino)
+## Include libraries and define global variables
 
-Include libraries and other files in this repository.
-
+Include libraries and other files in this repository. FastLED is an external library that lets us interact with LEDs and set them to different colors. `Digit.h` and `LEDGrid.h` are internal files that contain more globals and standalone class definitions. 
 ```cpp
 #include <FastLED.h>   // Arduino libraries manager
 
@@ -22,8 +21,7 @@ Include libraries and other files in this repository.
 ```
 *Note:* `.ino` files don't need to be included. All `.ino` files are automatically concatenated together into one big file when you compile.
 
-Define a bunch of variables.
-
+Define the global variables
 ```cpp
 // LED variables
 #define LED_PIN 13                // pin D13 on the ESP32
@@ -35,29 +33,32 @@ Define a bunch of variables.
 #define START_PIXEL LEDGrid::TOP_LEFT // or LEDGrid::BOTTOM_LEFT
 ```
 
-Define the main LEDGrid.
-
-```cpp
-LEDGrid leds(WIDTH, HEIGHT, START_PIXEL);
-```
+## LED code structure
 
 Tell the FastLED library which pin to read from, to use the `leds` array, and how many LEDs there are.
-
 ```cpp
 void setup() {
+  // ...
+  
   FastLED.addLeds<WS2812B, LED_PIN, GRB>(leds[0], NUM_LEDS);
+
+  // ...
 }
 ```
 
 In the main loop function, which runs over and over again forever, set all LEDs to black to start with a clean slate, then call to `showClockLEDs` to figure out which pixels to turn on to display the clock, then tell FastLED to show those pixels. 
-
 ```cpp
 void loop() {
   // Set all LEDs to black
   FastLED.clear();
 
+  // ...
+
   // Set the LED pixels to rainbow colored digits
   showClockLEDs();
+
+  // Set the two pixels to show the colon
+  showColonLEDs();
 
   // Tell the FastLED library to show your data
   FastLED.show();
@@ -66,9 +67,13 @@ void loop() {
 
 ## [leds.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/leds.ino)
 
-### `showClockLEDs`
+The `leds.ino` file contains functions related to setting the right pixels on the sub-grid to different colors.
 
-At this point, we have the four digits of the clock determined as `c.hourDigit`, `c.hourDigit2`, `c.minuteDigit`, and `c.minuteDigit2`. The way those variables are set is covered in [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)). This function `showClockLEDs()`, which is called in the main `loop()` function, goes through each of the four digits, checks if the digit is hidden (a digit is hidden sometimes when it is flashing in edit mode), and if it's not hidden, calls the next function `showDigitLEDs` which figures out which pixels to turn on to display the digit.
+**Why are these functions not on the LEDGrid class?**
+These functions contain a mix of LED functionality and clock functionality. (It references cclock related functions like `isHourDigit1Visible` and `Digit`.) If I put these leds.ino functions on the LEDGrid class, then that class now depends on the LEDGrid running as a clock. But this way, I could reuse the LEDGrid class in any other way. I could re-code the Rainbow Clock to do anything, eg. cycle through a bunch of four-letter words or code game "snake", and still use the LEDGrid class without changing it at all.
+
+### `showClockLEDs`
+At this point, we can access the four individual digits of the clock with the `c` object. (The way those variables are set is covered in [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)).) This function `showClockLEDs()`, goes through each of the four digits, checks if the digit is hidden (a digit is hidden sometimes when it is flashing in edit mode), and if it's not hidden, calls the function `showDigitLEDs` to show that individual digit in one of the four digit positions. 
 
 ```cpp
 void showClockLEDs() {
@@ -86,14 +91,12 @@ void showClockLEDs() {
   if (c.isMinuteDigit2Visible()) {
     showDigitLEDs(c.getMinuteDigit2(), DIGIT_4_COLUMN);
   }
-  showColonLEDs();
 }
 ```
 
 ### `showDigitLEDs`
 
-Each digit takes up a 3x5 grid of pixels. These 3x5 grids are defined in [Digit.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Digit.h). This function goes through each pixel in a digit and assigns it to the main `leds` grid.
-
+Each digit takes up a 3x5 grid of pixels. These 3x5 grids are defined in [Digit.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Digit.h). This function loops through each pixel in a digit and assigns it to it's corresponding pixel in the `leds` grid.
 ```cpp
 void showDigitLEDs(int digit, int startColumn) {
   // Get a 3x5 mapping of which pixels to display for this digit
@@ -167,50 +170,83 @@ void showColonLEDs() {
 
 This class lets us reference the LEDs conveniently with syntax like `leds(x, y) = color`. The main part of the code is the function `xyCoordsToIndex` which converts `x, y` coordinates to an index on the one-dimensional array that snakes back and forth on the grid, which is how FastLED stores LED data.
 
+The LEDGrid object is defined like this in the main `rainbow-clock.ino` file:
+```cpp
+LEDGrid leds(WIDTH, HEIGHT, START_PIXEL);
+```
+
+#### Private and public variables
+Define private variables. These cannot be accessed outside of this class.
 ```cpp
 class LEDGrid {
-private:
-  int _width;
-  int _height;
-  int _startPixel = BOTTOM_LEFT;
-  CRGB *_leds;
 
+private:
+  int _width;                    // number of pixels across
+  int _height;                   // number of pixels high
+  int _startPixel = BOTTOM_LEFT; // the first pixel on the subgrid, either
+                                 // BOTTOM_LEFT or TOP_LEFT
+  CRGB *_leds;                   // pointer to the LED array
+```
+The FastLED `leds` array is usually defined like this: `CRGB leds[NUM_LEDS]`. But this class is flexible enough to accept different grid dimensions, which means the number of LEDs is not known until the object is initialized. Instead, the size of the array gets allocated in the constructor, with this `*_leds` pointer pointing to it.
+
+Define public variables. These can be accessed outside of this class. `BOTTOM_LEFT` and `TOP_LEFT` are referenced with the LEDGrid is defined.
+```cpp
 public:
   static constexpr int BOTTOM_LEFT = 0;
   static constexpr int TOP_LEFT = 1;
+```
 
-  LEDGrid(int width, int height, int startPixel) {
-    _width = width;
-    _height = height;
-    _startPixel = startPixel;
-    _leds = new CRGB[_width * _height];
+#### Constructor
+The class constructor sets the width, height, and start pixel. It also allocates the number of bytes in the LED array that the private pointer `_leds` points to.
+```cpp
+LEDGrid(int width, int height, int startPixel) {
+  _width = width;
+  _height = height;
+  _startPixel = startPixel;
+  _leds = new CRGB[_width * _height];
+}
+```
+
+#### `[]` and `()` operators
+Define the `[]` and `()` operators. Operators let us reference the LEDGrid object with the syntax `leds[i]` and `leds(x, y)`.
+```cpp
+// Define the [] operator. Lets us reference the LEDGrid instance with the
+// syntax `leds[i]`, like in the `setup()` function when we need to tell
+// FastLED our LED array variable.
+struct CRGB *operator[](int i) {
+  return (&_leds[i]);
+}
+
+// Define () operator. Lets us reference the LEDGrid instance with the syntax
+// `leds(x, y)`
+struct CRGB &operator()(int x, int y) {
+  return _leds[_xyCoordsToIndex(x, y)];
+}
+```
+
+#### Convert x y coordinates to an index
+
+The LEDs are wired as one long strand that snakes back and forth. In order to reference this strand with x, y coordinates, we need to calculate the index. The equation varies slightly depending on the row and the start pixel.
+
+The core equation to convert x, y to one long strand is `y * width + x`. But, we need to flip the x horizontally for odd rows because the strand snakes back and forth. And also, if the starting pixel is at the top, we need to flip all the y values vertically.
+```cpp
+int _xyCoordsToIndex(int x, int y) {
+  // For odd rows, flip the x value horizontally
+  if (y % 2 == 1) {
+    x = _flipHorizontal(x);
   }
 
-  struct CRGB *operator[](int i) {
-    return (&_leds[i]);
+  // If the start pixel is at the top, flip the y value vertically
+  if (_startPixel == TOP_LEFT) {
+    y = _flipVertical(y);
   }
 
-  struct CRGB &operator()(int x, int y) {
-    return _leds[xyCoordsToIndex(x, y)];
-  }
+  return y * _width + x;
+}
 
-  int xyCoordsToIndex(int x, int y) {
-    // convert x, y coordinates to an index on the one-dimensional array
-    // that snakes back and forth on the grid
-    switch (_startPixel) {
-    case BOTTOM_LEFT:
-      if (y % 2 == 0) {
-        return y * _width + x;
-      } else {
-        return y * _width + (_width - x - 1); 
-      }   
-    case TOP_LEFT:
-      if (y % 2 == 0) {
-        return (_height - y - 1) * _width + x;
-      } else {
-        return (_height - y - 1) * _width + (_width - x - 1); 
-      }   
-    }   
-  }
-};
+// Given a column, returns the opposite column horizontally
+int _flipHorizontal(int x) { return _width - x - 1; }
+
+// Given a row, returns the opposite row vertically
+int _flipVertical(int y) { return _height - y - 1; }
 ```

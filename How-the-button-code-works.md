@@ -1,22 +1,23 @@
 This page will walk through all the parts of the code that have to do with reading and handling the button state. The rest of the code related to the LEDs, clock, or EEPROM functionality will be skipped on this page but covered on the other pages in this section.
 
-- [Button code in rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#button-code-in-rainbow-clockino)
+- [Button code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#button-code-structure)
 - [button.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonino)
   - [`handleButtonState()`](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handlebuttonstate)
+    - [Read the signal from the button](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#read-the-signal-from-the-button)
+    - [Handle a long press](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handle-a-long-press)
+    - [Handle a click](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handle-a-click)
 - [Button.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonh-class)
 
 
-## Button code in [rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/rainbow-clock.ino)
+## Button code structure
 
 Include the Button.h class file in this repository.
-
 ```cpp
 #include "Button.h"
 ```
 *Note:* `.ino` files don't need to be included. All `.ino` files are automatically concatenated together into one big file when you compile.
 
 Define the pin number the button is soldered to on the ESP32.
-
 ```cpp
 // Button variables
 #define BUTTON_PIN 15 // pin D15 on the ESP32
@@ -32,22 +33,27 @@ The `setupButton` function configures the specified pin to behave as an input.
 void setup() {
   // Tell the button object which pin to read from
   button.setupButton();
+
+  // ...
 }
 ```
 
 On every iteration of the loop, the `handleButtonState` function reads the current state of the button and checks if a click or a long press has occurred, and if one has, it handles it by calling the necessary functions in the clock code. The code within the function is explained further below.
-
 ```cpp
 void loop() {
+  // ...
+  
   // Read the button state from the pin and check for a click or a long press
   handleButtonState();
+
+  // ...
 }
 ```
 
 ## [button.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/button.ino)
 
 ### `handleButtonState()`
-
+Here's the whole function. We'll go through each piece next.
 ```cpp
 void handleButtonState() {
   // Read the value from the data pin
@@ -77,18 +83,21 @@ void handleButtonState() {
       c.minute %= 60;
     }
 
-    c.setNewTime(c.hour, c.minute);
+    if (c.mode != SHOW_TIME) {
+      c.setNewTime(c.hour, c.minute);
+    }
   }
 }
 ```
 
-#### How it works
+#### Read the signal from the button
 
 On the first line, `readState` is called, (a function defined on the Button class, and is explained further below) which reads the state of the button from the pin on the ESP32 and determines if a click or a long press occurred.
 ```cpp
 button.readState();
 ```
 
+#### Handle a long press
 If a long press occurred, we go to the next mode. Long pressing over and over will continuously cycle through all 4 modes: `SHOW_TIME`, `EDIT_HOUR`, `EDIT_MINUTE_DIGIT_1`, `EDIT_MINUTE_DIGIT_2`. Then since 4 % 4 = 0, use `% NUM_MODES` to wrap back to 0 when we reach the last mode. 0 -> 1 -> 2 -> 3 -> 0 -> etc
 ```cpp
 if (button.longPressed()) {
@@ -97,6 +106,7 @@ if (button.longPressed()) {
 }
 ```
 
+#### Handle a click
 If a click occurred, figure out which edit mode we're in. (If we're not in edit mode, it will run through all this code without anything happening.) In each `if` block, edit the digit: hour digit, left minute digit, etc. Then set that new time with `rtc.setTime`. 
 ```cpp
 if (button.clicked()) {
