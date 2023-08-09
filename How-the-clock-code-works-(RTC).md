@@ -1,5 +1,9 @@
 This page will walk through all the parts of the code that have to do with the clock: tracking the hours, minutes and seconds, editing the time, and flashing the digits. The rest of the code, ie. code related to the LEDs or button, will be skipped on this page but covered on the other pages in this section.
 
+- [Clock code in `rainbow-clock.ino`](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-code-in-rainbow-ino)
+- [`Clock.h`](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-h)
+- [EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#eeprom)
+
 
 ## Clock code in `rainbow-clock.ino`
 
