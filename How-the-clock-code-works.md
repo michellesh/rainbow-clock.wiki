@@ -11,7 +11,7 @@ This page will walk through all the parts of the code that have to do with the c
   - [Get current visibility of digits and colon](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#get-current-visibility-of-digits-and-colon)
 - [EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#eeprom)
   - [EEPROM code in main loop structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#eeprom-code-in-main-loop-structure)
-  - [Read and update EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works
+  - [Read and update EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#read-and-update-eeprom)
 
 
 ## Clock code structure
