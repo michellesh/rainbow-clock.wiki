@@ -1,17 +1,17 @@
 This page will walk through all the parts of the code that have to do with the clock: tracking the hours, minutes and seconds, editing the time, and flashing the digits. The rest of the code, ie. code related to the LEDs or button, will be skipped on this page but covered on the other pages in this section.
 
-- [Clock code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-code-structure)
-- [Clock class](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-class)
-  - [Define global variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#define-global-variables)
-  - [Define private and public clock class variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#define-private-and-public-clock-class-variables)
-  - [Convert 24-hour time to 12-hour time](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#convert-24-hour-time-to-12-hour-time)
-  - [Get and set time values](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#get-and-set-time-values)
-  - [Get individual digits](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#get-individual-digits)
-  - [Update visibility of digits and colon](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#update-visibility-of-digits-and-colon)
-  - [Get current visibility of digits and colon](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#get-current-visibility-of-digits-and-colon)
-- [EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#eeprom)
-  - [EEPROM code in main loop structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#eeprom-code-in-main-loop-structure)
-  - [Read and update EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#read-and-update-eeprom)
+- [Clock code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#clock-code-structure)
+- [Clock class](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#clock-class)
+  - [Define global variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#define-global-variables)
+  - [Define private and public clock class variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#define-private-and-public-clock-class-variables)
+  - [Convert 24-hour time to 12-hour time](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#convert-24-hour-time-to-12-hour-time)
+  - [Get and set time values](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#get-and-set-time-values)
+  - [Get individual digits](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#get-individual-digits)
+  - [Update visibility of digits and colon](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#update-visibility-of-digits-and-colon)
+  - [Get current visibility of digits and colon](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#get-current-visibility-of-digits-and-colon)
+- [EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#eeprom)
+  - [EEPROM code in main loop structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works#eeprom-code-in-main-loop-structure)
+  - [Read and update EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works
 
 
 ## Clock code structure
