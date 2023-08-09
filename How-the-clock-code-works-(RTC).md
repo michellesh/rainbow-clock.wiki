@@ -38,13 +38,7 @@ void loop() {
 ## `Clock.h`
 This class stores the hour, minute, and second variables, and contains functions that converts them into individual digits, and determines whether or not they are currently visible.
 
-**Why do we need to store the hour/minute/second in a Clock class when we can get the hour minute and second directly from the RTC library?**
-The short answer is because of edit mode. If we just showed whatever the RTC library said on the clock, while you are editing the time, the number you are editing might change while you are editing it. Then you'd have to go back and edit again! Boring! So we store separate hour and minute variables, and when we're editing, we're changing those variables. and when we're not editing, we keep them in sync with the RTC library.
-
-**Why does it track seconds if it doesn't show seconds on the clock?**
-It doesn't have to, but it does for one small reason: when you unplug the clock, the hour, minute and second are stored in the EEPROM. So that when you unplug the clock and plug it back in, it will load the exact same time, including seconds.
-
-Start by defining global variables. The modes are defined as numbers, ie. mode 0, mode 1, mode 2, etc.
+Start by defining global variables. The modes are defined as numbers, ie. mode 0, mode 1, mode 2, mode 3.
 ```cpp
 // Modes
 #define NUM_MODES 4           // 4 modes
@@ -54,7 +48,7 @@ Start by defining global variables. The modes are defined as numbers, ie. mode 0
 #define EDIT_MINUTE_DIGIT_2 3 // Mode 3: set the right minite digit
 ```
 
-Here we define a day, month, and year, but these are actually irrelevant because they don't show up on the clock. The RTC library requires a day/month/year so here's a random one.
+Here we define a day, month, and year, but these are actually irrelevant because they don't show up on the clock. The RTC library requires a day/month/year so this is just a random one.
 ```cpp
 // (The RTC library requires both time and date. Since the clock only tracks
 // time, these values don't do anything.)
@@ -63,13 +57,13 @@ Here we define a day, month, and year, but these are actually irrelevant because
 #define YEAR 2023
 ```
 
-
+These variables define how fast the colon flashes, and how fast the digits flash when editing them.
 ```cpp
 #define EDIT_TIME_FLASH_DURATION 300 // millseconds per flash when setting time
 #define COLON_FLASH_DURATION 1000    // milliseconds per colon flash
 ```
 
-The RTC object is stored directly on the clock object, because the functions in the clock object are the only functions that need to access the RTC functions, and keeping it private ensures that no other functions outside the Clock class will modify the RTC object, eg. change the time.
+Private variables cannot be accessed outside of this class. We store things here that either don't need to be called elsewhere, or that we specifically don't want to be called elsewhere so we can control what they get set to.
 ```cpp
 // This class stores all clock-related data, and functions to access the
 // individual digits and whether they are visible.
@@ -78,6 +72,115 @@ class Clock {
 private:
   ESP32Time rtc;
 
-  // ...
+  // When setting the clock, the digit you're currently setting flashes on and
+  // off. `hideDigit` tracks whether the digit being edited is currently hidden
+  bool hideDigit;
+
+  // The colon always flashes every second, unless you're setting the time, it
+  // flashes along with the digit being edited
+  bool hideColon;
+```
+The `ESP32Time rtc` creates an instance of the ESP32Time library we installed. This is how we get the accurate time from the [RTC module](https://en.wikipedia.org/wiki/Real-time_clock) on the ESP32. In this class we store the `rtc` object is stored directly on the clock object, because there is nowhere else in the code that needs to access the RTC functions. It's a private variable to ensure that no other functions outside the Clock class will modify the RTC object, eg. change the time.
+
+`hideDigit` and `hideColon` are booleans that indicate when to show and hide the digits when they are flashing.
+
+The `get12hour()` function converts 24 hour time to 12 hour time. 
+```cpp
+// Convert 24-hour time to 12-hour time
+int get12hour(int hour24) {
+  int hour12 = hour24 % 12;
+  return hour12 == 0 ? 12 : hour12;
+}
+```
+**Why not just store 12-hour time and not worry about 24-hour time?** The code felt cleaner to store 24 hour time behind the scenes, and then convert to 12-hour time right before displaying digits on the clock. If the clock stored 12-hour time behind the scenes, then edit mode would cycle through 1-12 rather than 0-23, which felt a little funky. Plus, if someone wanted to change their clock to show 24-hour time, they would have to change the clock class AND edit mode. This way, the only thing you'd have to change to switch to 24-hour is remove the 2 places `get12hour` is called.
+
+Public variables can be accessed outside of the class.
+```cpp
+public:
+  int mode; // the current mode
+
+  int hour;   // the current hour in 24-hour time
+  int minute; // the current minute
+  int second; // the current second
+```
+**Why does it track seconds if it doesn't show seconds on the clock?**
+It doesn't have to, but it does for one small reason: when you unplug the clock, the hour, minute and second are stored in the EEPROM memory. So when you unplug the clock and plug it back in, it will load the exact same time, including seconds. If seconds were omitted, it would start over at seconds=0 when plugged back in.
+
+This function `updateTimeFromRTC()` is called in the main `loop()` function. It collects the hour minute and second from the RTC module and stores them on this `Clock` class. It only does this in `SHOW_TIME` mode, so that the minute doesn't change while you're editing the time.
+```cpp
+  void updateTimeFromRTC() {
+    // Update the accurate hour and minute from the RTC module
+    // in SHOW_TIME mode only (don't update while setting the clock)
+    if (mode == SHOW_TIME) {
+      hour = rtc.getHour(true);
+      minute = rtc.getMinute();
+      second = rtc.getSecond();
+    }
+  }
+```
+**Why do we need to store the hour/minute/second in a Clock class when we can get the hour minute and second directly from the RTC library?**
+The short answer is because of edit mode. If we just displayed the RTC values directly on the clock, then there's a chance that while you are editing the time, the number you are editing would change while you are editing it. Then you'd have to go back and edit again! Boring! So we store separate hour and minute variables, and when we're editing, we're changing those separate variables, and when we're not editing, we keep them in sync with the RTC values.
+
+`setNewTime()` is how we tell the RTC library what time it is. It's called when we finish editing a digit on the clock. It's also called when we load the time from the EEPROM memory when we power the clock.
+```cpp
+void setNewTime(int newHour, int newMinute, int newSecond = 0) {
+  // When finished setting the clock, this function gets called to tell the
+  // RTC library the newly set time
+  rtc.setTime(newSecond, newMinute, newHour, DAY, MONTH, YEAR);
+}
+```
+
+These "get digit" functions are called by the LED code when it's time to display an actual digit on the clock. They convert the time values into individual digits. For example at 12:34 these functions return `1`, `2`, `3`, and `4` respectively.
+```cpp
+// Separate the hours and minutes into left and right digits
+int getHourDigit1() { return get12hour(hour) / 10; }
+
+int getHourDigit2() { return get12hour(hour) % 10; }
+
+int getMinuteDigit1() { return minute / 10; }
+
+int getMinuteDigit2() { return minute % 10; }
+```
+
+These "update visibility" functions are called from the main `loop()` function. They use a nifty function `EVERY_N_MILLISECONDS` provided by the FastLED library. Every 300 milliseconds, toggle the `hideDigit` boolean from true -> false -> true etc. `hideDigit` is toggled even when we're not in edit mode and the digit isn't flashing. But it knows to flash the digit in edit mode because the "isDigitVisible" functions in this class check both the mode and this `hideDigit` boolean.
+```cpp
+void updateDigitVisibility() {
+  // If editing the time, flash the digit being edited every 300ms
+  EVERY_N_MILLISECONDS(EDIT_TIME_FLASH_DURATION) { hideDigit = !hideDigit; }
+}
+
+void updateColonVisibility() {
+  // Flash the colon every 1 second
+  EVERY_N_MILLISECONDS(COLON_FLASH_DURATION) { hideColon = !hideColon; }
+}
+```
+
+The rest of these "is visible" functions return whether or not each digit and the colon are currently visible or hidden.
+```cpp
+bool isHourDigit1Visible() {
+  // Also hide the left hour digit if it's zero, ie. show 5:00 instead of
+  // 05:00
+  return getHourDigit1() != 0 && (mode != EDIT_HOUR || !hideDigit);
+}
+
+// This is the same as saying: if we're not editing the hour, return true
+// (it's visible). If we are, and `hideDigit` is false, return true.
+// Otherwise, return false.
+bool isHourDigit2Visible() { return mode != EDIT_HOUR || !hideDigit; }
+
+bool isMinuteDigit1Visible() {
+  return mode != EDIT_MINUTE_DIGIT_1 || !hideDigit;
+}
+
+bool isMinuteDigit2Visible() {
+  return mode != EDIT_MINUTE_DIGIT_2 || !hideDigit;
+}
+
+bool isColonVisible() {
+  // The colon flashes at different speeds depending on the mode. When editing
+  // the clock, the colon flash aligns with the digit flash. Otherwise, it
+  // flashes slower.
+  return mode == SHOW_TIME ? !hideColon : !hideDigit;
+}
 ```
 
