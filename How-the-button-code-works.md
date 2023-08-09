@@ -6,7 +6,8 @@ This page will walk through all the parts of the code that have to do with readi
     - [Handle a long press](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handle-a-long-press)
     - [Handle a click](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handle-a-click)
 - [Button.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonh-class)
-    - [Update the button status](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#update-the-button-status)
+  - [Timer.h](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#timerh)
+  - [Update the button status](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#update-the-button-status)
 
 
 ## Button code structure
@@ -138,6 +139,7 @@ c.minute %= 60;
 
 ## [Button.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Button.h) class
 
+The Button class includes the Timer library and one global variable:
 ```cpp
 #include "Timer.h"
 
@@ -145,7 +147,7 @@ c.minute %= 60;
 ```
 
 ### `Timer.h`
-This is a simple struct we'll use to time a long press.
+This is a simple struct we'll use to time a long press. Here is the definition of the class, which is in the file `Timer.h`.
 ```cpp
 struct Timer {
   unsigned long totalCycleTime;
