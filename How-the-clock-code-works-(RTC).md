@@ -1,11 +1,20 @@
 This page will walk through all the parts of the code that have to do with the clock: tracking the hours, minutes and seconds, editing the time, and flashing the digits. The rest of the code, ie. code related to the LEDs or button, will be skipped on this page but covered on the other pages in this section.
 
-- [Clock code in `rainbow-clock.ino`](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-code-in-rainbow-clockino)
-- [`Clock.h`](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clockh)
+- [Clock code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-code-structure)
+- [Clock class](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-class)
+  - [Define global variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#define-global-variables)
+  - [Define private and public clock class variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#define-private-and-public-clock-class-variables)
+  - [Convert 24-hour time to 12-hour time](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#convert-24-hour-time-to-12-hour-time)
+  - [Get and set time values](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#get-and-set-time-values)
+  - [Get individual digits](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#get-individual-digits)
+  - [Update visibility of digits and colon](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#update-visibility-of-digits-and-colon)
+  - [Get current visibility of digits and colon](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#get-current-visibility-of-digits-and-colon)
 - [EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#eeprom)
+  - [EEPROM code in main loop structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#eeprom-code-in-main-loop-structure)
+  - [Read and update EEPROM](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#read-and-update-eeprom)
 
 
-## Clock code in `rainbow-clock.ino`
+## Clock code structure
 
 Here's all the clock-related code in the main `rainbow-clock.ino` file.
 
@@ -39,9 +48,10 @@ void loop() {
 ```
 
 
-## `Clock.h`
+## Clock class
 This class stores the hour, minute, and second variables, and contains functions that converts them into individual digits, and determines whether or not they are currently visible.
 
+#### Define global variables
 Start by defining global variables. The modes are defined as numbers, ie. mode 0, mode 1, mode 2, mode 3.
 ```cpp
 // Modes
@@ -67,6 +77,7 @@ These variables define how fast the colon flashes, and how fast the digits flash
 #define COLON_FLASH_DURATION 1000    // milliseconds per colon flash
 ```
 
+#### Define private and public clock class variables
 Private variables cannot be accessed outside of this class. We store things here that either don't need to be called elsewhere, or that we specifically don't want to be called elsewhere so we can control what they get set to.
 ```cpp
 // This class stores all clock-related data, and functions to access the
@@ -88,16 +99,6 @@ The `ESP32Time rtc` creates an instance of the ESP32Time library we installed. T
 
 `hideDigit` and `hideColon` are booleans that indicate when to show and hide the digits when they are flashing.
 
-The `get12hour()` function converts 24 hour time to 12 hour time. 
-```cpp
-// Convert 24-hour time to 12-hour time
-int get12hour(int hour24) {
-  int hour12 = hour24 % 12;
-  return hour12 == 0 ? 12 : hour12;
-}
-```
-**Why not just store 12-hour time and not worry about 24-hour time?** The code felt cleaner to store 24 hour time behind the scenes, and then convert to 12-hour time right before displaying digits on the clock. If the clock stored 12-hour time behind the scenes, then edit mode would cycle through 1-12 rather than 0-23, which felt a little funky. Plus, if someone wanted to change their clock to show 24-hour time, they would have to change the clock class AND edit mode. This way, the only thing you'd have to change to switch to 24-hour is remove the 2 places `get12hour` is called.
-
 Public variables can be accessed outside of the class.
 ```cpp
 public:
@@ -110,6 +111,18 @@ public:
 **Why does it track seconds if it doesn't show seconds on the clock?**
 It doesn't have to, but it does for one small reason: when you unplug the clock, the hour, minute and second are stored in the EEPROM memory. So when you unplug the clock and plug it back in, it will load the exact same time, including seconds. If seconds were omitted, it would start over at seconds=0 when plugged back in.
 
+#### Convert 24-hour time to 12-hour time
+The `get12hour()` function converts 24 hour time to 12 hour time. 
+```cpp
+// Convert 24-hour time to 12-hour time
+int get12hour(int hour24) {
+  int hour12 = hour24 % 12;
+  return hour12 == 0 ? 12 : hour12;
+}
+```
+**Why not just store 12-hour time and not worry about 24-hour time?** The code felt cleaner to store 24 hour time behind the scenes, and then convert to 12-hour time right before displaying digits on the clock. If the clock stored 12-hour time behind the scenes, then edit mode would cycle through 1-12 rather than 0-23, which felt a little funky. Plus, if someone wanted to change their clock to show 24-hour time, they would have to change the clock class AND edit mode. This way, the only thing you'd have to change to switch to 24-hour is remove the 2 places `get12hour` is called.
+
+#### Get and set time values
 This function `updateTimeFromRTC()` is called in the main `loop()` function. It collects the hour minute and second from the RTC module and stores them on this `Clock` class. It only does this in `SHOW_TIME` mode, so that the minute doesn't change while you're editing the time.
 ```cpp
   void updateTimeFromRTC() {
@@ -134,6 +147,7 @@ void setNewTime(int newHour, int newMinute, int newSecond = 0) {
 }
 ```
 
+#### Get individual digits
 These "get digit" functions are called by the LED code when it's time to display an actual digit on the clock. They convert the time values into individual digits. For example at 12:34 these functions return `1`, `2`, `3`, and `4` respectively.
 ```cpp
 // Separate the hours and minutes into left and right digits
@@ -146,6 +160,7 @@ int getMinuteDigit1() { return minute / 10; }
 int getMinuteDigit2() { return minute % 10; }
 ```
 
+#### Update visibility of digits and colon
 These "update visibility" functions are called from the main `loop()` function. They use a nifty function `EVERY_N_MILLISECONDS` provided by the FastLED library. Every 300 milliseconds, toggle the `hideDigit` boolean from true -> false -> true etc. `hideDigit` is toggled even when we're not in edit mode and the digit isn't flashing. But it knows to flash the digit in edit mode because the "isDigitVisible" functions in this class check both the mode and this `hideDigit` boolean.
 ```cpp
 void updateDigitVisibility() {
@@ -159,6 +174,7 @@ void updateColonVisibility() {
 }
 ```
 
+#### Get current visibility of digits and colon
 The rest of these "is visible" functions return whether or not each digit and the colon are currently visible or hidden.
 ```cpp
 bool isHourDigit1Visible() {
@@ -191,7 +207,7 @@ bool isColonVisible() {
 ## EEPROM
 The EEPROM is internal memory on the ESP32 microcontroller that doesn't get lost when you unplug the ESP32 from power. We use it to store the time (hour, minute, second) so that if you unplug the clock and plug it back in, the last stored time will be loaded. The time is not tracked while the ESP32 is not powered, so if you unplug the clock for 20 minutes and plug it back in, it will be 20 minutes behind. 
 
-### EEPROM code in `rainbow-clock.ino`
+### EEPROM code in main loop structure
 When the board starts up, we collect the time values from EEPROM, and in the main loop, we update the EEPROM with the new time values.
 ```cpp
 #include <EEPROM.h>    // Built in
@@ -216,7 +232,7 @@ void loop() {
 ```
 
 
-### `eeprom.ino`
+### Read and update EEPROM
 Each EEPROM variable needs an address to write to, here we define those as `0` `1` and `2`.
 ```cpp
 // EEPROM variables
