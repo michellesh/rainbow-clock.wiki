@@ -3,10 +3,10 @@ This page will walk through all the parts of the code that have to do with readi
 - [Button code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#button-code-structure)
 - [button.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonino)
   - [`handleButtonState()`](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handlebuttonstate)
-    - [Read the signal from the button](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#read-the-signal-from-the-button)
     - [Handle a long press](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handle-a-long-press)
     - [Handle a click](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handle-a-click)
 - [Button.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonh-class)
+    - [Update the button status](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#update-the-button-status)
 
 
 ## Button code structure
@@ -90,8 +90,6 @@ void handleButtonState() {
 }
 ```
 
-#### Read the signal from the button
-
 On the first line, `readState` is called, (a function defined on the Button class, and is explained further below) which reads the state of the button from the pin on the ESP32 and determines if a click or a long press occurred.
 ```cpp
 button.readState();
@@ -144,61 +142,104 @@ c.minute %= 60;
 #include "Timer.h"
 
 #define LONG_PRESS_DURATION 2000 // Hold button for 2 seconds to long press
+```
 
+### `Timer.h`
+This is a simple struct we'll use to time a long press.
+```cpp
+struct Timer {
+  unsigned long totalCycleTime;
+  unsigned long lastCycleTime;
+  void reset() { lastCycleTime = millis(); };
+  bool complete() { return (millis() - lastCycleTime) > totalCycleTime; };
+};
+```
+
+Example Timer usage: (this is not rainbow clock code)
+```cpp
+Timer myTimer = {10000}; // Set up a timer to last 10 seconds (10000 milliseconds)
+
+myTimer.reset(); // Start the timer
+
+if (myTimer.complete()) {
+
+  // ... Do something here ...
+
+  myTimer.reset(); // Start the timer again (if you want)
+}
+```
+
+```cpp
 class Button {
 
 private:
   int _pin;                         // Data pin on the ESP32
-  bool _click = false;              // Sets to true when button is clicked
-  bool _longPress = false;          // Sets to true when button is lock pressed
   bool _longPressTriggered = false; // Prevents a click from triggering when
                                     // lifting the button up after a long press
   int _prevState = BUTTON_UP;       // The state of the button in the last loop
   Timer _longPressTimer = {LONG_PRESS_DURATION}; // For timing a long press
+```
 
+Public variables. `LOW` and `HIGH` represent voltages. In this case, the button reads as `LOW` when it's held down, and `HIGH` when it's not held. `clicked` and `longPressed` are the two button statuses to be referenced outside this class to check if the button was clicked or long pressed.
+```cpp
 public:
   static constexpr int BUTTON_DOWN = LOW;
   static constexpr int BUTTON_UP = HIGH;
 
-  Button(int pin) { _pin = pin; }
+  bool clicked = false;     // Sets to true when button is clicked
+  bool longPressed = false; // Sets to true when button is lock pressed
+```
 
-  void setupButton() { pinMode(_pin, INPUT_PULLUP); }
+When the button is constructed, the pin number on the ESP32 is passed in. The `setupButton` is called from the main `setup()` function to orient the pin as an input pin.
+```cpp
+Button(int pin) { _pin = pin; }
 
-  bool clicked() { return _click; }
+void setupButton() { pinMode(_pin, INPUT_PULLUP); }
+```
 
-  bool longPressed() { return _longPress; }
+### Update the button status
 
-  void readState() {
-    int state = digitalRead(_pin);
-    _click = false;
-    _longPress = false;
+The purpose of the `update()` function is to set the public variables `clicked` and `longPressed` so that the button state can be handled outside this class.
 
-    if (state == BUTTON_DOWN && _prevState == BUTTON_UP) {
-      // If the button is down and was previously up, start a timer
-      _longPressTimer.reset();
+There are three button conditions being checked for:
+1. **The button is down and was previously up**: Could be a click or a long press. Start a timer.
+2. **The button is down and it's been down for 2 seconds**: Trigger a long press.
+3. **The button is up and was previously down**: Trigger a click. (Unless its the user releasing the button after just long pressing. In that case, don't trigger a click.)
+```cpp
+void update() {
+  int state = digitalRead(_pin); // Read the signal from the pin
 
-    } else if (state == BUTTON_DOWN && _longPressTimer.complete()) {
-      // If the button is down and the long press duration is reached,
-      // a long press has occurred! Trigger the long press by setting the
-      // `_longPress` variable to true. Also start the timer over.
-      _longPress = true;
-      _longPressTimer.reset();
-      _longPressTriggered = true; // Set this to true until button is lifted
+  // Reset the click and long press status
+  clicked = false;
+  longPressed = false;
 
-    } else if (state == BUTTON_UP && _prevState == BUTTON_DOWN) {
-      // If the button is up and was previously down, either a click or a long
-      // press occurred. Check if a long press already triggered by checking
-      // `_longPressTriggered`, and if so, reset it back to default. If a long
-      // press was not triggered, trigger a click by setting the `_click`
-      // variable to true.
-      if (_longPressTriggered) {
-        _longPressTriggered = false;
-      } else {
-        _click = true;
-      }
+  if (state == BUTTON_DOWN && _prevState == BUTTON_UP) {
+    // The button is down and was previously up: Could be a click or a long
+    // press. Start a timer.
+    _longPressTimer.reset();
+
+  } else if (state == BUTTON_DOWN && _longPressTimer.complete()) {
+    // The button is down and it's been down for 2 seconds: Trigger a long
+    // press by setting the `longPressed` variable to true. Also start the
+    // timer over.
+    longPressed = true;
+    _longPressTimer.reset();
+    _longPressTriggered = true; // Set this to true until button is lifted
+
+  } else if (state == BUTTON_UP && _prevState == BUTTON_DOWN) {
+    // The button is up and was previously down: Trigger a click. Unless it's
+    // the user releasing the button after just long pressing. In that case,
+    // don't trigger a click. Check if it was a long press by checking
+    // `_longPressTriggered`, and if so, reset it back to default. If it
+    // wasn't a long press, trigger a click by setting the `clicked` variable
+    // to true.
+    if (_longPressTriggered) {
+      _longPressTriggered = false;
+    } else {
+      clicked = true;
     }
-
-    _prevState = state;
   }
-};
+
+  _prevState = state;
+}
 ```
