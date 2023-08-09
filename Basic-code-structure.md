@@ -1,3 +1,8 @@
+- [Basic code structure]()
+- [Rainbow Clock file structure]()
+
+## Basic code structure
+
 When you open a blank file in the Arduino IDE, you get this template:
 
 ```cpp
@@ -12,7 +17,7 @@ void loop() {
 }
 ```
 
-## `setup()`
+### `setup()`
 
 The `setup()` function runs once when you press reset or power the board. This is where you:
 - initialize a data pin with an LED
@@ -20,7 +25,7 @@ The `setup()` function runs once when you press reset or power the board. This i
 - initialize an array of LEDs with the FastLED library
 
 
-## `loop()`
+### `loop()`
 
 The `loop()` function runs over and over again forever. This is where you:
 - read the state of a button
@@ -28,7 +33,7 @@ The `loop()` function runs over and over again forever. This is where you:
 - set addressable LED pixels to a color
 
 
-## Example
+### Example
 
 Here's an example from the Arduino IDE: File -> Examples -> Basics -> Blink
 
@@ -56,3 +61,28 @@ void loop() {
   delay(1000);                       // wait for a second
 }
 ```
+
+## Rainbow Clock file structure
+
+The rainbow clock code ([link to repository](https://github.com/michellesh/rainbow-clock/tree/main/rainbow-clock)) is made up of `.ino` files and `.h` files. 
+
+### `.ino` files
+`.ino` files are arduino files. All `.ino` files are automatically concatenated together into one big file when you compile. They are a way to organize large programs into separate files.
+
+| `.ino` file | Description |
+| ----------- | ----------- |
+| [rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/rainbow-clock.ino) | The main arduino file containing the `setup()` and `loop()` functions |
+| [button.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/button.ino) | Button related functions. See the code breakdown on the [How the button code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonino) page. |
+| [eeprom.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/eeprom.ino) | EEPROM related functions. See the code breakdown on the [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#eeprom) page. |
+| [leds.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/leds.ino) | LED related functions. See the code breakdown on the [How the LED code works (FastLED)](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino) page. |
+
+### `.h` files
+`.h` files are header files. In Arduino programming, header files contain definitions for a library. In this case, these are not libraries. I use them here to store class definitions and cohesive standalone chunks of code.
+
+| `.h` file | Description |
+| ----------- | ----------- |
+| [LEDGrid.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/LEDGrid.h) | `LEDGrid` class. See the code breakdown on the [How the LED code works (FastLED)](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledgridh-class) page. | 
+| [Clock.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Clock.h) | `Clock` class. See the code breakdown on the [How the clock code works (RTC)](https://github.com/michellesh/rainbow-clock/wiki/How-the-clock-code-works-(RTC)#clock-class) page. | 
+| [Button.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Button.h) | `Button` class. See the code breakdown on the [How the button code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonh-class) page. | 
+| [Digit.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Digit.h) | `Digit` struct and definitions of digits 0-9. See the code breakdown on the [How the LED code works (FastLED)](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#digith) page. | 
+| [Timer.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/Timer.h) | `Timer` struct. See the code breakdown on the [How the button code works](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#timerh) page. | 
