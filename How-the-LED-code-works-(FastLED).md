@@ -1,4 +1,4 @@
-This page will walk through all the parts of the code that have to do with LEDs. The rest of the code related to the clock, button, or EEPROM functionality will be skipped on this page but covered on the following pages.
+This page will walk through all the parts of the code that have to do with LEDs. The rest of the code related to the clock and button functionality will be skipped on this page but covered on the following pages.
 
 - [LED code in rainbow-clock.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#led-code-in-rainbow-clockino)
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works-(FastLED)#ledsino)
@@ -128,7 +128,7 @@ struct Digit {
   }
 };
 ```
-The function `showPixel` returns whether a pixel in the 3x5 digit grid should be turned on. It swaps the `(x, y)` syntax to `[y][x]` because the pixel arrays are organized row-then-column. It also flips the `y` value because the pixels are stored top-to-bottom, and the clock pixels are rendered bottom-to-top.
+The function `showPixel` returns whether a pixel in the 3x5 digit grid should be lit. It swaps the `(x, y)` syntax to `[y][x]` because the pixel arrays are organized row-then-column. It also flips the `y` value because the pixels are stored top-to-bottom, and the clock pixels are rendered bottom-to-top.
 
 Then we take all the `Digit` objects 0-9 and make a global array `digits`.
 
@@ -155,7 +155,7 @@ If the colon is flashed on, set those 2 LEDs to white. In the main file, we defi
 void showColonLEDs() {
   // If the colon is flashed on, set the 2 LEDs to white in the middle column,
   // rows 1 and 3
-  if (!c.hideColon) {
+  if (c.isColonVisible()) {
     CHSV white = CHSV(0, 0, BRIGHTNESS);
     leds(COLON_COLUMN, 1) = white;
     leds(COLON_COLUMN, 3) = white;
@@ -165,7 +165,7 @@ void showColonLEDs() {
 
 ## [LEDGrid.h](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/LEDGrid.h) class
 
-This class is mostly fluff. It lets us reference the LEDs conveniently with syntax like `leds(x, y) = color`. The main part of the code is the function `xyCoordsToIndex` which converts `x, y` coordinates to an index on the one-dimensional array that snakes back and forth on the grid, which is how FastLED stores LED data.
+This class lets us reference the LEDs conveniently with syntax like `leds(x, y) = color`. The main part of the code is the function `xyCoordsToIndex` which converts `x, y` coordinates to an index on the one-dimensional array that snakes back and forth on the grid, which is how FastLED stores LED data.
 
 ```cpp
 class LEDGrid {

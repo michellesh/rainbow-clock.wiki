@@ -121,7 +121,7 @@ This function `updateTimeFromRTC()` is called in the main `loop()` function. It 
 **Why do we need to store the hour/minute/second in a Clock class when we can get the hour minute and second directly from the RTC library?**
 The short answer is because of edit mode. If we just displayed the RTC values directly on the clock, then there's a chance that while you are editing the time, the number you are editing would change while you are editing it. Then you'd have to go back and edit again! Boring! So we store separate hour and minute variables, and when we're editing, we're changing those separate variables, and when we're not editing, we keep them in sync with the RTC values.
 
-`setNewTime()` is how we tell the RTC library what time it is. It's called when we finish editing a digit on the clock. It's also called when we load the time from the EEPROM memory when we power the clock.
+`setNewTime()` is how we tell the RTC library what time to start with so it can track accurate time from there. It's called when we finish editing a digit on the clock. It's also called when we load the time from the EEPROM memory when we power the clock.
 ```cpp
 void setNewTime(int newHour, int newMinute, int newSecond = 0) {
   // When finished setting the clock, this function gets called to tell the
@@ -184,3 +184,65 @@ bool isColonVisible() {
 }
 ```
 
+## EEPROM
+The EEPROM is internal memory on the ESP32 microcontroller that doesn't get lost when you unplug the ESP32 from power. We use it to store the time (hour, minute, second) so that if you unplug the clock and plug it back in, the last stored time will be loaded. The time is not tracked while the ESP32 is not powered, so if you unplug the clock for 20 minutes and plug it back in, it will be 20 minutes behind. 
+
+### EEPROM code in `rainbow-clock.ino`
+When the board starts up, we collect the time values from EEPROM, and in the main loop, we update the EEPROM with the new time values.
+```cpp
+#include <EEPROM.h>    // Built in
+
+// ...
+
+void setup() {
+  // ...
+
+  // Read initial hour/minute from EEPROM
+  readEEPROM();
+}
+
+void loop() {
+  // ...
+  
+  // Store the hour/minute variables in memory
+  updateEEPROM();
+
+  // ...
+}
+```
+
+
+### `eeprom.ino`
+Each EEPROM variable needs an address to write to, here we define those as `0` `1` and `2`.
+```cpp
+// EEPROM variables
+#define EEPROM_SIZE 3   // 3 bytes stored in EEPROM
+#define EEPROM_HOUR 0   // Variable 0: hour
+#define EEPROM_MINUTE 1 // Variable 1: minute
+#define EEPROM_SECOND 2 // Variable 2: second
+```
+
+The EEPROM library provides the functions `EEPROM.begin` to set the number of bytes we want to use, and `EEPROM.read` to read the byte from EEPROM. Then we pass those values to the Clock object `c` to set the time.
+```cpp
+void readEEPROM() {
+  EEPROM.begin(EEPROM_SIZE);
+  int hour = EEPROM.read(EEPROM_HOUR);
+  int minute = EEPROM.read(EEPROM_MINUTE);
+  int second = EEPROM.read(EEPROM_SECOND);
+  c.setNewTime(hour, minute, second);
+}
+```
+
+Every 1 second, write the new time values with `EEPROM.write`,  and call `EEPROM.commit` to save changes.
+```cpp
+void updateEEPROM() {
+  EVERY_N_SECONDS(1) {
+    EEPROM.write(EEPROM_HOUR, c.hour);
+    EEPROM.write(EEPROM_MINUTE, c.minute);
+    EEPROM.write(EEPROM_SECOND, c.second);
+    EEPROM.commit();
+  }
+}
+```
+
+EEPROM References: [Arduino EEPROM library](https://docs.arduino.cc/learn/built-in-libraries/eeprom) and [ESP differences from the standard EEPROM class](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html#eeprom).
