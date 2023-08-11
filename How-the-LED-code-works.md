@@ -152,7 +152,7 @@ CHSV getColor(int column) {
 ```
 First, use the `map()` function to convert the column to a hue. The Arduino `map()` function is a handy [Arduino built-in function](https://www.arduino.cc/reference/en/language/functions/math/map/) that lets you convert a value from a starting range to a destination range. Here, we're mapping the column from it's range 0-`WIDTH` (which is 16) to the range of a hue 0-255. For example, when `column` is 2, `hue` becomes 32.
 
-Then we pass the `hue` to a FastLED function `CHSV()` to create an HSV color ([CHSV documentation](http://fastled.io/docs/struct_c_h_s_v.html)). In the FastLED library, `hue`, `saturation`, and `value` are all values between 0-255 but a typical HSV color has different ranges. Hue is usually a value 0-360 (as in 360 degrees on a color wheel), and saturation and value are usually a percentage 0-100. Here we set the saturation to it's max of 255 and brightness to the global `BRIGHTNESS` variable we defined in the beginning of the program.
+Then we pass the `hue` to a FastLED function `CHSV()` to create an HSV color ([CHSV documentation](http://fastled.io/docs/struct_c_h_s_v.html)). In the FastLED library, `hue`, `saturation`, and `value` are all values between 0-255 but a typical HSV color has different ranges. Hue is usually a value 0-360 (as in 360 degrees on a color wheel), and saturation and value are usually a percentage 0-100. Here we set the saturation to it's max of 255 and brightness to the global `BRIGHTNESS` variable we defined at the very beginning of the rainbow clock program.
 
 ### `showColonLEDs`
 
