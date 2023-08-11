@@ -107,7 +107,7 @@ if (button.longPressed) {
 ```
 
 #### Handle a click
-If a click occurred, figure out which edit mode we're in. (If we're not in edit mode, it will run through all this code without anything happening.) In each `if` block, edit the digit: hour digit, left minute digit, etc. Then set that new time with `rtc.setTime`. 
+If a click occurred, figure out which edit mode we're in. (If we're not in edit mode, it will run through all this code without anything happening.) In each `if` block, edit the digit: hour digit, left minute digit, etc. Then, in any edit mode, set that new time with `c.setNewTime`. 
 ```cpp
 if (button.clicked) {
   if (c.mode == EDIT_HOUR) {
@@ -117,7 +117,9 @@ if (button.clicked) {
   } else if (c.mode == EDIT_MINUTE_DIGIT_2) {
     // ...
   }
-  rtc.setTime(0, c.minute, c.hour, DAY, MONTH, YEAR);
+  if (c.mode != SHOW_TIME) {
+    c.setNewTime(c.hour, c.minute);
+  }
 }
 ```
 
