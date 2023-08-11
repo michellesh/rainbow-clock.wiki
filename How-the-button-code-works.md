@@ -60,12 +60,12 @@ void handleButtonState() {
   // Read the value from the data pin
   button.update();
 
-  if (button.longPressed()) {
+  if (button.longPressed) {
     // Go to next mode when button is long pressed
     c.mode = (c.mode + 1) % NUM_MODES;
   }
 
-  if (button.clicked()) {
+  if (button.clicked) {
     // Increment the digit according to which mode we're in
     if (c.mode == EDIT_HOUR) {
       c.hour++;
@@ -84,6 +84,7 @@ void handleButtonState() {
       c.minute %= 60;
     }
 
+    // Tell the clock object that this is the new time
     if (c.mode != SHOW_TIME) {
       c.setNewTime(c.hour, c.minute);
     }
@@ -99,7 +100,7 @@ button.update();
 #### Handle a long press
 If a long press occurred, we go to the next mode. Long pressing over and over will continuously cycle through all 4 modes: `SHOW_TIME`, `EDIT_HOUR`, `EDIT_MINUTE_DIGIT_1`, `EDIT_MINUTE_DIGIT_2`. `% NUM_MODES` is used to wrap back to 0 every time we reach the last mode. 0 -> 1 -> 2 -> 3 -> 0 -> etc
 ```cpp
-if (button.longPressed()) {
+if (button.longPressed) {
   // Go to next mode when button is long pressed
   c.mode = (c.mode + 1) % NUM_MODES;
 }
@@ -108,7 +109,7 @@ if (button.longPressed()) {
 #### Handle a click
 If a click occurred, figure out which edit mode we're in. (If we're not in edit mode, it will run through all this code without anything happening.) In each `if` block, edit the digit: hour digit, left minute digit, etc. Then set that new time with `rtc.setTime`. 
 ```cpp
-if (button.clicked()) {
+if (button.clicked) {
   if (c.mode == EDIT_HOUR) {
     // ...
   } else if (c.mode == EDIT_MINUTE_DIGIT_1) {
