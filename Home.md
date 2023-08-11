@@ -3,7 +3,7 @@ Welcome to the Rainbow Clock wiki!
 ![portrait-1234](https://github.com/michellesh/rainbow-clock/assets/1425027/2357df41-dd44-426e-b563-91d8b34aaed9)
 
 
-The Rainbow Clock is a simple grid of LEDs that displays the time in a rainbow gradient. It was designed to facilitate learning LED programming, so that someone can just plug the Rainbow Clock into their computer, and follow this guide to start lighting up LEDs in different colors and patterns on the 5x16 grid!
+The Rainbow Clock is a simple grid of LEDs that displays the time in a rainbow gradient. It was designed to facilitate learning LED programming, so that someone can just plug the Rainbow Clock into their computer, and follow this guide to start lighting up LEDs with their own colors and patterns!
 
 The purpose of this guide is both to walk you through writing your own LED code and to provide explanations about how the clock works. Here is a list of every page in this guide. You can find this same list of links in the sidebar.
 
