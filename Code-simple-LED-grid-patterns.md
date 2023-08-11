@@ -6,6 +6,7 @@ This page will walk you through how to code some basic LED patterns, starting wi
   - [Loop structure](#loop-structure)
 - [Static patterns](#static-patterns)
   - [Turn on one LED](#turn-on-one-led)
+  - [Challenge!](#challenge)
   - [Turn on a row of LEDs](#turn-on-a-row-of-leds)
   - [Turn on every LED](#turn-on-every-led)
   - [Make up your own colors](#make-up-your-own-colors)
