@@ -36,7 +36,7 @@ Define the global variables
 
 ## LED code structure
 
-Tell the FastLED library which pin to read from, to use the `leds` array, and how many LEDs there are.
+In the `setup()` function, tell the FastLED library which pin to read from, to use the `leds` array, and how many LEDs there are.
 ```cpp
 void setup() {
   // ...
@@ -47,7 +47,7 @@ void setup() {
 }
 ```
 
-In the main loop function, which runs over and over again forever, set all LEDs to black to start with a clean slate, then call to `showClockLEDs` to figure out which pixels to turn on to display the clock, then tell FastLED to show those pixels. 
+In the main loop function, set all LEDs to black to start with a clean slate, then call to `showClockLEDs` to figure out which pixels to turn on to display the clock, then tell FastLED to show those pixels. 
 ```cpp
 void loop() {
   // Set all LEDs to black
