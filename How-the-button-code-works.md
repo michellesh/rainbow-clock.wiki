@@ -1,4 +1,4 @@
-This page will walk through all the parts of the code that have to do with reading and handling the button state. The rest of the code related to the LEDs, clock, or EEPROM functionality will be skipped on this page but covered on the other pages in this section.
+This page will walk through all the parts of the code that have to do with reading and handling the button state. The rest of the code related to the clock and LED functionality will be skipped on this page but covered on the other pages in this section.
 
 - [Button code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#button-code-structure)
 - [button.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonino)
