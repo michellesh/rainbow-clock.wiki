@@ -9,6 +9,10 @@ This page will walk through all the parts of the code that have to do with LEDs.
   - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#getcolor): Map the current column to a color of the rainbow.
   - [`showColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#showcolonleds): If the colon is flashed on, set those 2 LEDs to white.
 - [LEDGrid.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#ledgridh-class)
+  - [Private and public variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#private-and-public-variables)
+  - [Constructor](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#constructor)
+  - [`[]` and `()` operators](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#and-operators)
+  - [Convert x y coordinates to an index](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#convert-x-y-coordinates-to-an-index)
 
 
 ## Include libraries and define global variables
@@ -191,7 +195,7 @@ private:
                                  // BOTTOM_LEFT or TOP_LEFT
   CRGB *_leds;                   // pointer to the LED array
 ```
-The FastLED `leds` array is usually defined with this syntax: `CRGB leds[NUM_LEDS]`. That syntax will allocate the amount of memory needed for the array. It requires `NUM_LEDS` to be a static variable so it knows how much memory to allocate. But since this class is flexible enough to accept different grid dimensions, we want our `_leds` size to be `_width * _height`, which are both dynamic variables whose values aren't known at first. Instead, we can define a pointer with the syntax `*_leds`, which doesn't allocate any memory, but instead points to memory. Then we allocate the memory later when we know the value of `_width` and `_height`. This happens in the constructor, using the `new` operator.
+The FastLED `leds` array is usually defined with this syntax: `CRGB leds[NUM_LEDS]`. That syntax will allocate the amount of memory needed for the array. It requires `NUM_LEDS` to be a static variable so it knows how much memory to allocate. But since this class is flexible enough to accept different grid dimensions, we want our `_leds` size to be `_width * _height`, which are both dynamic variables whose values aren't known at first. Instead, we can define a pointer with the syntax `*_leds`, which doesn't allocate any memory, but instead points to memory. Then we allocate the memory later when we know the value of `_width` and `_height`. This happens in the constructor, using the `new` operator (see next section).
 
 The public variables in this class are `BOTTOM_LEFT` and `TOP_LEFT`, which are the two different positions of the starting pixel on the grid.
 ```cpp
