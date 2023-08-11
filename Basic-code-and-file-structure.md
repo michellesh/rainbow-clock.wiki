@@ -1,4 +1,4 @@
-This page explains the basic setup and loop structure used for Arduino programming, and contains an overview of the files in the Rainbow Clock code
+This page explains the basic setup and loop structure used for Arduino programming, and contains an overview of the files in the Rainbow Clock code.
 
 - [Basic code structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure#basic-code-structure)
 - [Rainbow Clock file structure](https://github.com/michellesh/rainbow-clock/wiki/Basic-code-structure#rainbow-clock-file-structure)
