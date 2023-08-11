@@ -77,7 +77,7 @@ These variables define how fast the colon flashes, and how fast the digits flash
 #define COLON_FLASH_DURATION 1000    // milliseconds per colon flash
 ```
 
-#### Define private and public clock class variables
+### Define private and public clock class variables
 Private variables cannot be accessed outside of this class. We store things here that either don't need to be called elsewhere, or that we specifically don't want to be called elsewhere so we can control what they get set to. I like to name private variables with a `_` prefix to remind me they're private variables while I'm writing code.
 ```cpp
 // This class stores all clock-related data, and functions to access the
@@ -111,7 +111,7 @@ public:
 **Why does it track seconds if it doesn't show seconds on the clock?**
 It doesn't have to, but it does for one small reason: when you unplug the clock, the hour, minute and second are stored in the EEPROM memory. So when you unplug the clock and plug it back in, it will load the exact same time, including seconds. If seconds were omitted, it would start over at seconds=0 when plugged back in.
 
-#### Convert 24-hour time to 12-hour time
+### Convert 24-hour time to 12-hour time
 The `_get12hour()` function converts 24 hour time to 12 hour time. 
 ```cpp
 // Convert 24-hour time to 12-hour time
@@ -122,18 +122,18 @@ int _get12hour(int hour24) {
 ```
 **Why not just store 12-hour time and not worry about 24-hour time?** The code felt cleaner to store 24 hour time behind the scenes, and then convert to 12-hour time right before displaying digits on the clock. The main reason for this is if someone wanted to change their clock to show 24-hour time, they would have to figure out a few different places in code where 12-hour time is assumed across a couple different files. This way, the only thing they'd have to change is remove wherever `_get12hour` is called, which is very straightforward to figure out.
 
-#### Get and set time values
+### Get and set time values
 This function `updateTimeFromRTC()` is called in the main `loop()` function. It collects the hour minute and second from the RTC module and stores them on this `Clock` class. It only does this in `SHOW_TIME` mode, so that the minute doesn't change while you're editing the time.
 ```cpp
-  void updateTimeFromRTC() {
-    // Update the accurate hour and minute from the RTC module
-    // in SHOW_TIME mode only (don't update while setting the clock)
-    if (mode == SHOW_TIME) {
-      hour = _rtc.getHour(true);
-      minute = _rtc.getMinute();
-      second = _rtc.getSecond();
-    }
+void updateTimeFromRTC() {
+  // Update the accurate hour and minute from the RTC module
+  // in SHOW_TIME mode only (don't update while setting the clock)
+  if (mode == SHOW_TIME) {
+    hour = _rtc.getHour(true);
+    minute = _rtc.getMinute();
+    second = _rtc.getSecond();
   }
+}
 ```
 **Why do we need to store the hour/minute/second in a Clock class when we can get the hour minute and second directly from the RTC library?**
 The short answer is because of edit mode. If we just displayed the RTC values directly on the clock, then there's a chance that while you are editing the time, the number you are editing would change while you are editing it. Then you'd have to go back and edit again! Boring! So we store separate hour and minute variables, and when we're editing, we're changing those separate variables, and when we're not editing, we keep them in sync with the RTC values.
@@ -147,7 +147,7 @@ void setNewTime(int newHour, int newMinute, int newSecond = 0) {
 }
 ```
 
-#### Get individual digits
+### Get individual digits
 These "get digit" functions are called by the LED code when it's time to display an actual digit on the clock. They convert the time values into individual digits. For example at 12:34 these functions return `1`, `2`, `3`, and `4` respectively.
 ```cpp
 // Separate the hours and minutes into left and right digits
@@ -160,7 +160,7 @@ int getMinuteDigit1() { return minute / 10; }
 int getMinuteDigit2() { return minute % 10; }
 ```
 
-#### Update visibility of digits and colon
+### Update visibility of digits and colon
 These "update visibility" functions are called from the main `loop()` function. They use a nifty function `EVERY_N_MILLISECONDS` provided by the FastLED library. Every 300 milliseconds, toggle the `_hideDigit` boolean from true -> false -> true etc. `_hideDigit` is toggled even when we're not in edit mode and the digit isn't flashing. But it knows to flash the digit in edit mode because the "isDigitVisible" functions in this class check both the mode and this `_hideDigit` boolean.
 ```cpp
 void updateDigitVisibility() {
@@ -174,7 +174,7 @@ void updateColonVisibility() {
 }
 ```
 
-#### Get current visibility of digits and colon
+### Get current visibility of digits and colon
 The rest of these "is visible" functions return whether or not each digit and the colon are currently visible or hidden.
 ```cpp
 bool isHourDigit1Visible() {
