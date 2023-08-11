@@ -216,17 +216,16 @@ LEDGrid(int width, int height, int startPixel) {
 ```
 
 ### `[]` and `()` operators
-Define the `[]` and `()` operators. Operators let us reference the LEDGrid object with the syntax `leds[i]` and `leds(x, y)`.
+
+The `[]` operator lets us reference the LEDGrid object with the syntax `leds[i]`. This is used in the `setup()` function where `FastLED.addLEDs` is called, where we tell FastLED our LED array variable.
 ```cpp
-// Define the [] operator. Lets us reference the LEDGrid instance with the
-// syntax `leds[i]`, like in the `setup()` function when we need to tell
-// FastLED our LED array variable.
 struct CRGB *operator[](int i) {
   return (&_leds[i]);
 }
+```
 
-// Define () operator. Lets us reference the LEDGrid instance with the syntax
-// `leds(x, y)`
+The `()` operator lets us reference the LEDGrid object with the syntax `leds(x, y)`. It coverts the `x` and `y` values to the corresponding index on the one-dimensional FastLED `_leds` array.
+```cpp
 struct CRGB &operator()(int x, int y) {
   return _leds[_xyCoordsToIndex(x, y)];
 }
