@@ -161,7 +161,7 @@ int getMinuteDigit2() { return minute % 10; }
 ```
 
 ### Update visibility of digits and colon
-These "update visibility" functions are called from the main `loop()` function. They use a nifty function `EVERY_N_MILLISECONDS` provided by the FastLED library. Every 300 milliseconds, toggle the `_hideDigit` boolean from true -> false -> true etc. `_hideDigit` is toggled even when we're not in edit mode and the digit isn't flashing. But it knows to flash the digit in edit mode because the "isDigitVisible" functions in this class check both the mode and this `_hideDigit` boolean.
+These "update visibility" functions are called from the main `loop()` function. They use a nifty function `EVERY_N_MILLISECONDS` provided by the FastLED library. Every 300 milliseconds, toggle the `_hideDigit` boolean from true -> false -> true etc. `_hideDigit` is toggled even when we're not in edit mode and the digit isn't flashing. But the digit doesn't flash all the time because as you'll see in the next functions, both `_hideDigit` AND edit mode are checked before actually hiding the digit.
 ```cpp
 void updateDigitVisibility() {
   // If editing the time, flash the digit being edited every 300ms
