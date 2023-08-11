@@ -191,9 +191,9 @@ private:
                                  // BOTTOM_LEFT or TOP_LEFT
   CRGB *_leds;                   // pointer to the LED array
 ```
-The FastLED `leds` array is usually defined like this: `CRGB leds[NUM_LEDS]`. But this class is flexible enough to accept different grid dimensions, which means the number of LEDs is not known until the object is initialized. Instead, the size of the array gets allocated in the constructor, with this `*_leds` pointer pointing to it.
+The FastLED `leds` array is usually defined with this syntax: `CRGB leds[NUM_LEDS]`. That syntax will allocate the amount of memory needed for the array. It requires `NUM_LEDS` to be a static variable so it knows how much memory to allocate. But since this class is flexible enough to accept different grid dimensions, we want our `_leds` size to be `_width * _height`, which are both dynamic variables whose values aren't known at first. Instead, we can define a pointer with the syntax `*_leds`, which doesn't allocate any memory, but instead points to memory. Then we allocate the memory later when we know the value of `_width` and `_height`. This happens in the constructor, using the `new` operator.
 
-Define public variables. These can be accessed outside of this class. `BOTTOM_LEFT` and `TOP_LEFT` are referenced with the LEDGrid is defined.
+The public variables in this class are `BOTTOM_LEFT` and `TOP_LEFT`, which are the two different positions of the starting pixel on the grid.
 ```cpp
 public:
   static constexpr int BOTTOM_LEFT = 0;
