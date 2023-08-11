@@ -7,7 +7,7 @@ This page will walk through all the parts of the code that have to do with readi
     - [Handle a click](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#handle-a-click)
 - [Button.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#buttonh-class)
   - [Timer.h](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#timerh)
-  - [Private and public variables](#private-and-public-variables)
+  - [Button class variables and constructor](#button-class-variables-and-constructor)
   - [Update the button status](https://github.com/michellesh/rainbow-clock/wiki/How-the-button-code-works#update-the-button-status)
 
 
@@ -175,7 +175,7 @@ if (myTimer.complete()) {
 }
 ```
 
-### Private and public variables
+### Button class variables and constructor
 The timer we'll use to time a long press is set up as the private variable `_longPressTimer` on the button class. Other private variables include pin number, the previous button state, and a flag to indicate if a long press was triggered.
 ```cpp
 class Button {
