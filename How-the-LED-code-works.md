@@ -3,7 +3,7 @@ This page will walk through all the parts of the code that have to do with LEDs.
 - [LED code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#led-code-structure)
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#ledsino)
   - [`showClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#showclockleds): Check if each of the 4 clock digits is flashed on, if so call `showDigitLEDs`.
-  - [`showDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#showdigitleds): Set the 3x5 pixels of one digit to on.
+  - [`showDigitLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#showdigitleds): Set the 3x5 pixel arrangement for a digit to its corresponding pixels on the grid.
   - [Digit.h](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#digith)
   - [`getColor`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#getcolor): Map the current column to a color of the rainbow.
   - [`showColonLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#showcolonleds): If the colon is flashed on, set those 2 LEDs to white.
