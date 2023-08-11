@@ -207,7 +207,7 @@ void setupButton() { pinMode(_pin, INPUT_PULLUP); }
 
 ### Update the button status
 
-The purpose of the `update()` function is to set the public variables `clicked` and `longPressed` so that the button state can be handled outside this class.
+The purpose of the `update()` function is to set the public variables `clicked` and `longPressed` so that somewhere else in code can reference them, eg. with `if (button.clicked) {`, and cause things to happen after button interactions.
 
 There are three button conditions being checked for:
 1. **The button is down and was previously up**: Could be a click or a long press. Start a timer.
