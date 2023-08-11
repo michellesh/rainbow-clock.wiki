@@ -131,7 +131,7 @@ if (c.mode == EDIT_HOUR) {
 } ...
 ```
 
-The right minute digit is a bit special because once it wraps from 9 -> 10, the right minute digit will change from 9 -> 0 and the left minute digit will increase by 1. But we already set the left minute in the previous edit mode, so we want to keep it the same as it was. So every time we increment to a digit that is divisible by 10, subtract 10 to keep the left minute digit the same as it was.
+The right-hand-side minute digit has one extra step because when that right **digit** wraps from 9 -> 0, the minute **value** increments from 9 -> 10, which will also increase the **left** minute digit by 1. But we already set the left minute in the previous edit mode, so we want to keep it the same as it was. So we handle this special case by subtracting 10 every time the digit wraps from 9 -> 0, ie. every time the new incremented value is divisible by 10 (`% 10`).
 ```cpp
 c.minute++;
 if (c.minute % 10 == 0) {
