@@ -97,7 +97,7 @@ button.update();
 ```
 
 #### Handle a long press
-If a long press occurred, we go to the next mode. Long pressing over and over will continuously cycle through all 4 modes: `SHOW_TIME`, `EDIT_HOUR`, `EDIT_MINUTE_DIGIT_1`, `EDIT_MINUTE_DIGIT_2`. Then since 4 % 4 = 0, use `% NUM_MODES` to wrap back to 0 when we reach the last mode. 0 -> 1 -> 2 -> 3 -> 0 -> etc
+If a long press occurred, we go to the next mode. Long pressing over and over will continuously cycle through all 4 modes: `SHOW_TIME`, `EDIT_HOUR`, `EDIT_MINUTE_DIGIT_1`, `EDIT_MINUTE_DIGIT_2`. `% NUM_MODES` is used to wrap back to 0 every time we reach the last mode. 0 -> 1 -> 2 -> 3 -> 0 -> etc
 ```cpp
 if (button.longPressed()) {
   // Go to next mode when button is long pressed
