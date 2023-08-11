@@ -18,7 +18,7 @@ This page will walk through all the parts of the code that have to do with the c
 
 Here's all the clock-related code in the main `rainbow-clock.ino` file.
 
-First include other files in this repository. `Clock.h` contains a clock class that's used to store the hour, minute, and second, and has functions like `isHourDigit1Visible()`
+First include other files in this repository. `Clock.h` contains a clock class that's used to store the hour, minute, and second, and contains the functionality for editing the time.
 ```cpp
 #include "Clock.h"
 ```
