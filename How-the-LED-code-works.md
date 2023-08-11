@@ -11,7 +11,7 @@ This page will walk through all the parts of the code that have to do with LEDs.
 - [LEDGrid.h class](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#ledgridh-class)
   - [Private and public variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#private-and-public-variables)
   - [Constructor](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#constructor)
-  - [`[]` and `()` operators](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#and-operators)
+  - [`[]` and `()` operators](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#-and--operators)
   - [Convert x y coordinates to an index](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#convert-x-y-coordinates-to-an-index)
 
 
@@ -183,7 +183,7 @@ The LEDGrid object is defined like this in the main `rainbow-clock.ino` file:
 LEDGrid leds(WIDTH, HEIGHT, START_PIXEL);
 ```
 
-#### Private and public variables
+### Private and public variables
 Define private variables. These cannot be accessed outside of this class.
 ```cpp
 class LEDGrid {
@@ -204,7 +204,7 @@ public:
   static constexpr int TOP_LEFT = 1;
 ```
 
-#### Constructor
+### Constructor
 The class constructor sets the width, height, and start pixel. It also allocates the number of bytes in the LED array that the private pointer `_leds` points to.
 ```cpp
 LEDGrid(int width, int height, int startPixel) {
@@ -215,7 +215,7 @@ LEDGrid(int width, int height, int startPixel) {
 }
 ```
 
-#### `[]` and `()` operators
+### `[]` and `()` operators
 Define the `[]` and `()` operators. Operators let us reference the LEDGrid object with the syntax `leds[i]` and `leds(x, y)`.
 ```cpp
 // Define the [] operator. Lets us reference the LEDGrid instance with the
@@ -232,7 +232,7 @@ struct CRGB &operator()(int x, int y) {
 }
 ```
 
-#### Convert x y coordinates to an index
+### Convert x y coordinates to an index
 
 The LEDs are wired as one long strand that snakes back and forth. In order to reference this strand with x, y coordinates, we need to calculate the index. The equation varies slightly depending on the row and the start pixel.
 
