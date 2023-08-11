@@ -5,7 +5,7 @@ This page explains the basic setup and loop structure used for Arduino programmi
 
 ## Basic code structure
 
-When you open a blank file in the Arduino IDE, you get this template:
+When you open a blank file in the Arduino IDE, you get the following template. Arduino programs always need a `setup()` and a `loop()` function.
 
 ```cpp
 void setup() {
