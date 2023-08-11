@@ -54,7 +54,7 @@ void loop() {
 ## `button.ino`
 
 ### `handleButtonState()`
-Here's the whole function. We'll go through each piece next.
+Here's the whole function. We'll go through each piece one at a time next.
 ```cpp
 void handleButtonState() {
   // Read the value from the data pin
