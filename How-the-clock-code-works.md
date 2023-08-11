@@ -95,7 +95,7 @@ private:
   // flashes along with the digit being edited
   bool _hideColon;
 ```
-The `ESP32Time _rtc` creates an instance of the ESP32Time library we installed. This is how we get the accurate time from the [RTC module](https://en.wikipedia.org/wiki/Real-time_clock) on the ESP32. In this class we store the `_rtc` object is stored directly on the clock object, because there is nowhere else in the code that needs to access the RTC functions. It's a private variable to ensure that no other functions outside the Clock class will modify the RTC object, eg. change the time.
+The `ESP32Time _rtc` creates an instance of the ESP32Time library we installed. This is how we get the accurate time from the [RTC module](https://en.wikipedia.org/wiki/Real-time_clock) on the ESP32. The `_rtc` object is stored directly on the clock object here because there is nowhere else in the code that needs to access the RTC functions. It's a private variable to ensure that no other functions outside the Clock class will modify the RTC object, eg. change the time.
 
 `_hideDigit` and `_hideColon` are booleans that indicate when to show and hide the digits when they are flashing.
 
