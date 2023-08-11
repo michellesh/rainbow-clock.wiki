@@ -4,6 +4,7 @@
 
 ### Materials
 
+- 3D printed hingebox (black) and screen (white)
 - [ESP32](https://amzn.to/44QzE8E)
 - [LED Matrix](https://amzn.to/3DmqTY9)
 - [On/off switch](https://amzn.to/44wojKZ)
