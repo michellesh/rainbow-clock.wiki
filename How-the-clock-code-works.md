@@ -138,7 +138,7 @@ void updateTimeFromRTC() {
 **Why do we need to store the hour/minute/second in a Clock class when we can get the hour minute and second directly from the RTC library?**
 The short answer is because of edit mode. If we just displayed the RTC values directly on the clock, then there's a chance that while you are editing the time, the number you are editing would change while you are editing it. Then you'd have to go back and edit again! Boring! So we store separate hour and minute variables, and when we're editing, we're changing those separate variables, and when we're not editing, we keep them in sync with the RTC values.
 
-`setNewTime()` is how we tell the RTC library what time to start with so it can track accurate time from there. It's called when we finish editing a digit on the clock. It's also called when we load the time from the EEPROM memory when we power the clock.
+`setNewTime()` is how we tell the RTC library what time to start with so it can track accurate time from there. It's called every time we click the button to change a number while in edit mode. It's also called when we load the time from the EEPROM memory when we power the clock.
 ```cpp
 void setNewTime(int newHour, int newMinute, int newSecond = 0) {
   // When finished setting the clock, this function gets called to tell the
