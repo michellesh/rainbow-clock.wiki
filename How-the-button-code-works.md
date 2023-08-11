@@ -51,7 +51,7 @@ void loop() {
 }
 ```
 
-## [button.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/button.ino)
+## `button.ino`
 
 ### `handleButtonState()`
 Here's the whole function. We'll go through each piece next.
