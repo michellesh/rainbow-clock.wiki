@@ -205,7 +205,7 @@ bool isColonVisible() {
 ```
 
 ## EEPROM
-The EEPROM is internal memory on the ESP32 microcontroller that doesn't get lost when you unplug the ESP32 from power. We use it to store the time (hour, minute, second) so that if you unplug the clock and plug it back in, the last stored time will be loaded. The time is not tracked while the ESP32 is not powered, so if you unplug the clock for 20 minutes and plug it back in, it will be 20 minutes behind. 
+The EEPROM is internal memory on the ESP32 microcontroller that doesn't get lost when you unplug the ESP32 from power. We use it to store the time (hour, minute, second) so that if you unplug the clock and plug it back in, the last stored time will be loaded. (However, when you plug the clock back in, it doesn't know what time it is now, only what time it was when you unplugged it. So if you unplug the clock for 20 minutes and plug it back in, it will be 20 minutes behind.)
 
 ### EEPROM code in main loop structure
 When the board starts up, we collect the time values from EEPROM, and in the main loop, we update the EEPROM with the new time values.
