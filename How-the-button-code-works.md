@@ -224,29 +224,29 @@ Reset the click and long press status to `false`. If a click or a long press hap
 
 There are three button conditions being checked for:
 1. **The button is down and was previously up**: Could be a click or a long press. We won't know until the button is released. Start the timer.
-```cpp
-  if (state == BUTTON_DOWN && _prevState == BUTTON_UP) {
-    _longPressTimer.reset();
-```
+    ```cpp
+      if (state == BUTTON_DOWN && _prevState == BUTTON_UP) {
+        _longPressTimer.reset();
+    ```
 
 2. **The button is down and it's been down for 2 seconds**: Trigger a long press. Also start the timer over. Also set the `_longPressTriggered` flag to `true` until the button is lifted. This flag prevents a click from triggering when the user releases the button from this long press. 
-```cpp
-  } else if (state == BUTTON_DOWN && _longPressTimer.complete()) {
-    longPressed = true;
-    _longPressTimer.reset();
-    _longPressTriggered = true; // Set this to true until button is lifted
-```
+    ```cpp
+      } else if (state == BUTTON_DOWN && _longPressTimer.complete()) {
+        longPressed = true;
+        _longPressTimer.reset();
+        _longPressTriggered = true; // Set this to true until button is lifted
+    ```
 
 3. **The button is up and was previously down**: Trigger a click. Unless its the user releasing the button after just long pressing. In that case, don't trigger a click. Check if it was a long press by checking `_longPressTriggered`, and if so, reset it back to `false` to indicate the long press is complete. If it wasn't a long press, proceed with triggering a click.
-```cpp
-  } else if (state == BUTTON_UP && _prevState == BUTTON_DOWN) {
-    if (_longPressTriggered) {
-      _longPressTriggered = false;
-    } else {
-      clicked = true;
+    ```cpp
+    } else if (state == BUTTON_UP && _prevState == BUTTON_DOWN) {
+      if (_longPressTriggered) {
+        _longPressTriggered = false;
+      } else {
+        clicked = true;
+      }
     }
-  }
-```
+    ```
 
 Next time around, this `state` will the previous state.
 ```cpp
