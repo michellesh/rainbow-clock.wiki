@@ -66,9 +66,9 @@ void loop() {
 }
 ```
 
-## [leds.ino](https://github.com/michellesh/rainbow-clock/blob/main/rainbow-clock/leds.ino)
+## `leds.ino`
 
-The `leds.ino` file contains functions related to setting the right pixels on the sub-grid to different colors.
+The `leds.ino` file contains functions related to setting the right pixels on the grid to different colors.
 
 **Why are these functions not on the LEDGrid class?**
 These functions contain a mix of LED functionality and clock functionality. (It references cclock related functions like `isHourDigit1Visible` and `Digit`.) If I put these leds.ino functions on the LEDGrid class, then that class now depends on the LEDGrid running as a clock. But this way, I could reuse the LEDGrid class in any other way. I could re-code the Rainbow Clock to do anything, eg. cycle through a bunch of four-letter words or code game "snake", and still use the LEDGrid class without changing it at all.
