@@ -69,7 +69,7 @@ void loop() {
 The [rainbow clock code](https://github.com/michellesh/rainbow-clock/tree/main/rainbow-clock) is made up of `.ino` files and `.h` files. 
 
 ### `.ino` files
-`.ino` files are arduino files. All `.ino` files are automatically concatenated together into one big file when you compile. They are a way to organize large programs into separate files.
+`.ino` files are arduino files. When you compile your Arduino program, all `.ino` files are automatically concatenated together into one big file. They are a way to organize large programs into separate files.
 
 | `.ino` file | Description |
 | ----------- | ----------- |
