@@ -183,9 +183,9 @@ bool isHourDigit1Visible() {
   return getHourDigit1() != 0 && (mode != EDIT_HOUR || !_hideDigit);
 }
 
-// This is the same as saying: if we're not editing the hour, return true
-// (it's visible). If we are, and `_hideDigit` is false, return true.
-// Otherwise, return false.
+// This is the same as saying: if we're not editing the hour, return true.
+// If we are, and `_hideDigit` is false, also return true. Otherwise,
+// return false.
 bool isHourDigit2Visible() { return mode != EDIT_HOUR || !_hideDigit; }
 
 bool isMinuteDigit1Visible() {
