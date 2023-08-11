@@ -58,7 +58,7 @@ Here's the whole function. We'll go through each piece one at a time next.
 ```cpp
 void handleButtonState() {
   // Read the value from the data pin
-  button.readState();
+  button.update();
 
   if (button.longPressed()) {
     // Go to next mode when button is long pressed
@@ -91,9 +91,9 @@ void handleButtonState() {
 }
 ```
 
-On the first line, `readState` is called, (a function defined on the Button class, and is explained further below) which reads the state of the button from the pin on the ESP32 and determines if a click or a long press occurred.
+On the first line, `update` is called, (a function defined on the Button class, and is explained further below) which reads the state of the button from the pin on the ESP32 and determines if a click or a long press occurred.
 ```cpp
-button.readState();
+button.update();
 ```
 
 #### Handle a long press
