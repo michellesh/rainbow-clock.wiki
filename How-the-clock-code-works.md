@@ -52,7 +52,7 @@ void loop() {
 This class stores the hour, minute, and second values, converts them into individual digits, and contains the functionality for editing the time and flashing the digits.
 
 #### Define global variables
-Start by defining global variables. The modes are defined as numbers, ie. mode 0, mode 1, mode 2, mode 3.
+Start by defining global variables. These define all the modes, which track if we're editing the clock, and which digit we're editing.
 ```cpp
 // Modes
 #define NUM_MODES 4           // 4 modes
