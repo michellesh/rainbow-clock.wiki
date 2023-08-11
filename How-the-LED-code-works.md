@@ -205,7 +205,7 @@ public:
 ```
 
 ### Constructor
-The class constructor sets the width, height, and start pixel. It also allocates the number of bytes in the LED array that the private pointer `_leds` points to.
+The class constructor sets the width, height, and start pixel. It also allocates the size of the LED array in memory that the pointer `_leds` points to.
 ```cpp
 LEDGrid(int width, int height, int startPixel) {
   _width = width;
