@@ -49,7 +49,7 @@ void loop() {
 
 
 ## Clock class
-This class stores the hour, minute, and second variables, and contains functions that converts them into individual digits, and determines whether or not they are currently visible.
+This class stores the hour, minute, and second values, converts them into individual digits, and contains the functionality for editing the time and flashing the digits.
 
 #### Define global variables
 Start by defining global variables. The modes are defined as numbers, ie. mode 0, mode 1, mode 2, mode 3.
