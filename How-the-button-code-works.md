@@ -209,45 +209,47 @@ void setupButton() { pinMode(_pin, INPUT_PULLUP); }
 
 The purpose of the `update()` function is to set the public variables `clicked` and `longPressed` so that somewhere else in code can reference them, eg. with `if (button.clicked) {`, and cause things to happen after button interactions.
 
-There are three button conditions being checked for:
-1. **The button is down and was previously up**: Could be a click or a long press. Start a timer.
-2. **The button is down and it's been down for 2 seconds**: Trigger a long press.
-3. **The button is up and was previously down**: Trigger a click. (Unless its the user releasing the button after just long pressing. In that case, don't trigger a click.)
+The first thing that happens is we read the signal from the pin. This sets the `state` to whether the button is up or down right now.
 ```cpp
 void update() {
   int state = digitalRead(_pin); // Read the signal from the pin
+```
 
+Reset the click and long press status to `false`. If a click or a long press happened in the previous iteration of the loop, then one of these will be `true`. Reset them to `false` so we don't trigger another click or long press.
+```cpp
   // Reset the click and long press status
   clicked = false;
   longPressed = false;
+```
 
+There are three button conditions being checked for:
+1. **The button is down and was previously up**: Could be a click or a long press. We won't know until the button is released. Start the timer.
+```cpp
   if (state == BUTTON_DOWN && _prevState == BUTTON_UP) {
-    // The button is down and was previously up: Could be a click or a long
-    // press. Start a timer.
     _longPressTimer.reset();
+```
 
+2. **The button is down and it's been down for 2 seconds**: Trigger a long press. Also start the timer over. Also set the `_longPressTriggered` flag to `true` until the button is lifted. This flag prevents a click from triggering when the user releases the button from this long press. 
+```cpp
   } else if (state == BUTTON_DOWN && _longPressTimer.complete()) {
-    // The button is down and it's been down for 2 seconds: Trigger a long
-    // press by setting the `longPressed` variable to true. Also start the
-    // timer over.
     longPressed = true;
     _longPressTimer.reset();
     _longPressTriggered = true; // Set this to true until button is lifted
+```
 
+3. **The button is up and was previously down**: Trigger a click. Unless its the user releasing the button after just long pressing. In that case, don't trigger a click. Check if it was a long press by checking `_longPressTriggered`, and if so, reset it back to `false` to indicate the long press is complete. If it wasn't a long press, proceed with triggering a click.
+```cpp
   } else if (state == BUTTON_UP && _prevState == BUTTON_DOWN) {
-    // The button is up and was previously down: Trigger a click. Unless it's
-    // the user releasing the button after just long pressing. In that case,
-    // don't trigger a click. Check if it was a long press by checking
-    // `_longPressTriggered`, and if so, reset it back to default. If it
-    // wasn't a long press, trigger a click by setting the `clicked` variable
-    // to true.
     if (_longPressTriggered) {
       _longPressTriggered = false;
     } else {
       clicked = true;
     }
   }
+```
 
+Next time around, this `state` will the previous state.
+```cpp
   _prevState = state;
 }
 ```
