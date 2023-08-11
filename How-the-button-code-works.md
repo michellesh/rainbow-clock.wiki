@@ -174,18 +174,19 @@ if (myTimer.complete()) {
 }
 ```
 
+The timer we'll use to time a long press is set up as the private variable `_longPressTimer` on the button class. Other private variables include pin number, the previous button state, and a flag to indicate if a long press was triggered.
 ```cpp
 class Button {
 
 private:
   int _pin;                         // Data pin on the ESP32
+  int _prevState = BUTTON_UP;       // The state of the button in the last loop
   bool _longPressTriggered = false; // Prevents a click from triggering when
                                     // lifting the button up after a long press
-  int _prevState = BUTTON_UP;       // The state of the button in the last loop
   Timer _longPressTimer = {LONG_PRESS_DURATION}; // For timing a long press
 ```
 
-Public variables. `LOW` and `HIGH` represent voltages. In this case, the button reads as `LOW` when it's held down, and `HIGH` when it's not held. `clicked` and `longPressed` are the two button statuses to be referenced outside this class to check if the button was clicked or long pressed.
+Public variables include the two button states `LOW` and `HIGH` which represent voltages. In this case, the button reads as `LOW` when it's held down, and `HIGH` when it's not held. `clicked` and `longPressed` are the two button statuses to be referenced outside this class to check if the button was just clicked or long pressed.
 ```cpp
 public:
   static constexpr int BUTTON_DOWN = LOW;
