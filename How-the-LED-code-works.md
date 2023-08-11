@@ -1,5 +1,6 @@
 This page will walk through all the parts of the code that have to do with LEDs. The rest of the code related to the clock and button functionality will be skipped on this page but covered on the other pages in this section.
 
+- [Include libraries and define global variables](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#include-libraries-and-define-global-variables)
 - [LED code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#led-code-structure)
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#ledsino)
   - [`showClockLEDs`](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#showclockleds): Check if each of the 4 clock digits is flashed on, if so call `showDigitLEDs`.
