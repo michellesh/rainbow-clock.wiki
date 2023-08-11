@@ -1,4 +1,4 @@
-This page will walk through all the parts of the code that have to do with LEDs. The rest of the code related to the clock and button functionality will be skipped on this page but covered on the following pages.
+This page will walk through all the parts of the code that have to do with LEDs. The rest of the code related to the clock and button functionality will be skipped on this page but covered on the other pages in this section.
 
 - [LED code structure](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#led-code-structure)
 - [leds.ino](https://github.com/michellesh/rainbow-clock/wiki/How-the-LED-code-works#ledsino)
