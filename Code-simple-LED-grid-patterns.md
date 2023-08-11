@@ -37,7 +37,7 @@ This page will walk you through how to code some basic LED patterns, starting wi
 
 To get the starter code, go to: [rainbow-clock/starter-code.zip](https://github.com/michellesh/rainbow-clock/blob/main/starter-code.zip) and click the download icon on the far right:
 
-<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/ee51a9f9-e260-438c-88fa-2b0d61951a46" />
+<img width="800" src="https://github.com/michellesh/rainbow-clock/assets/1425027/9d1b49ab-69b6-4aeb-93fd-9efbf8b42ecb" />
 
 This will download a zip which contains two files. Once unzipped, open the folder. There should be two files in the folder: `LEDGrid.h` and `starter-code.ino`. Open the `.ino` file in the Arduino IDE.
 
