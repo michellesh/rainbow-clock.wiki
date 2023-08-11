@@ -123,7 +123,7 @@ if (button.clicked) {
 }
 ```
 
-Jumping in to what happens within one of the `if` blocks, increment the hour digit, then since 24 % 24 = 0, use `%= 24` to wrap back to 0 when reaching 24.
+Jumping in to what happens within one of the `if` blocks, increment the hour digit, then use `%= 24` to wrap back to 0 every time 24 is reached (24 % 24 = 0).
 ```cpp
 if (c.mode == EDIT_HOUR) {
   c.hour++;
