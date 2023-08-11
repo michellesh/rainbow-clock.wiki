@@ -37,7 +37,7 @@ The `loop()` function runs over and over again forever. Some examples of things 
 
 ### Example
 
-Here's an example from the Arduino IDE: File -> Examples -> Basics -> Blink
+Here's an example from the Arduino IDE. You can access this example in your own IDE by going to File -> Examples -> Basics -> Blink
 
 ```cpp
 /*
